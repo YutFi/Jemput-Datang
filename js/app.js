@@ -9,8 +9,9 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var saveData = navigator.connection && navigator.connection.saveData;
+  // iPhone "Reduce Motion" is switched on by many people, so it only tones the intro down (see css);
+  // it no longer turns the animations and videos off.
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
 
   var kad = $('#kad'), hero = $('#utama'), bar = $('#bar'), petals = $('#petals');
   var state = { lang: 'ms', big: false, music: false, guest: null };
@@ -44,7 +45,7 @@
 
   // ---------------------------------------------------------------- reveal on scroll
   var rv = $$('.rv');
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
@@ -159,16 +160,11 @@
   window.scrollTo(0, 0);
   function unlock() { locked = false; document.documentElement.classList.remove('is-locked'); document.body.classList.remove('is-locked'); }
 
-  function finishIntro() {
-    hero.classList.add('is-knocking', 'is-opening', 'is-through', 'is-opened');
-    roomEl.hidden = true; bar.classList.add('on'); petals.classList.add('on'); unlock();
-  }
   function beginOpen(ev) {
     if (began) return; began = true;
     startAudio(); playMusic();
-    var sky = $('#vid-sky');   // in case autoplay was blocked before the first tap
-    if (sky && sky.paused && !reduceMotion && !saveData) { sky.muted = true; var pr = sky.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    if (reduceMotion) { finishIntro(); return; }
+    var sky = $('#vid-sky');   // in case autoplay was blocked before the first tap (a tap lets iOS start it)
+    if (sky && sky.paused && !saveData) playVideo(sky);
     var box = openingEl.getBoundingClientRect(), cx = ev && ev.clientX ? ev.clientX : box.left + box.width / 2, cy = ev && ev.clientY ? ev.clientY : box.top + box.height / 2;
     var x = Math.min(Math.max(cx - box.left, 20), box.width - 20), y = Math.min(Math.max(cy - box.top, 20), box.height - 20);
     hero.classList.add('is-knocking');
@@ -200,12 +196,23 @@
     petals.innerHTML = html;
   })();
 
-  // ---------------------------------------------------------------- looping videos: play only while on screen (saves battery), poster for reduced motion / data saver
+  // ---------------------------------------------------------------- looping videos: play only while on screen (saves battery).
+  // If the phone refuses to play them (iPhone Low Power Mode, data saver, some in-app browsers),
+  // the poster gets the "still" class and drifts slowly instead (see .still in css).
+  function playVideo(v) {
+    v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    var p; try { p = v.play(); } catch (e) { v.classList.add('still'); return; }
+    if (p && p.then) p.then(function () { v.classList.remove('still'); }, function () { v.classList.add('still'); });
+  }
   (function videos() {
     var vids = $$('video');
-    if (reduceMotion || saveData) { vids.forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); return; }
-    vids.forEach(function (v) { v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', ''); });
-    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    vids.forEach(function (v) {
+      v.addEventListener('playing', function () { v.classList.remove('still'); });
+      // stays paused although it should be playing (Low Power Mode can block without an error)
+      setTimeout(function () { if (v.paused && !document.hidden) { var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.classList.add('still'); } }, 2500);
+    });
+    if (saveData) { vids.forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); v.classList.add('still'); }); return; }
+    var play = playVideo;
     if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
     var vio = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) play(en.target); else en.target.pause(); });

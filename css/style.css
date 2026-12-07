@@ -338,12 +338,20 @@ a.btn-g:hover{color:#fff}
 .disc span.spin{animation:spin 2.4s linear infinite}
 
 /* =====================================================================
-   REDUCED MOTION: calm page, videos paused on their poster frame
+   VIDEO FALLBACK: iPhone Low Power Mode (and some in-app browsers) refuse to autoplay
+   even muted video. The poster then drifts slowly so the sky still feels alive.
+   ===================================================================== */
+@keyframes drift{0%{transform:scale(1.08) translate3d(-2%,.6%,0)}100%{transform:scale(1.08) translate3d(2%,-.8%,0)}}
+.bg-video.still,.end-video.still{animation:drift 26s ease-in-out infinite alternate;will-change:transform}
+
+/* =====================================================================
+   REDUCED MOTION (iPhone: Settings > Accessibility > Motion > Reduce Motion)
+   Many iPhones have this switched on, so the card keeps its animations and only
+   drops the big camera moves (zoom-through, scene scale) that can cause discomfort.
    ===================================================================== */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;transition-delay:0s !important}
-  .walk{transform:none}
-  .stage{transform:none}
-  .petals{display:none}
+  .stage,.is-through .stage{transform:none}
+  .is-through .room{transform:scale(1.2)}
+  .bg-video.still,.end-video.still{animation-duration:40s}
 }
