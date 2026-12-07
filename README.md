@@ -54,7 +54,9 @@ Then open <http://localhost:8000> (add `?to=Nama` to test the greeting). On a de
 
 ## Hosting on GitHub Pages
 
-The live link works once Pages is on for this repo: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**. The first deploy takes a minute or two; later pushes to `main` update the card automatically.
+The card is live at **<https://yutfi.github.io/Jemput-Datang/>**, published by GitHub Pages straight from the `main` branch (root folder). Every push to `main` updates it automatically, usually within a minute or two.
+
+If you ever need to set it up again (for example on a copy of this repo): **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**. The address is always `https://<your-github-username>.github.io/<repository-name>/`, so a renamed repo or username changes the link (update it in this README and in the `canonical`, `og:url`, `og:image` and `twitter:image` tags at the top of `index.html`).
 
 ## Changing things
 
