@@ -22,9 +22,9 @@ https://yutfi.github.io/Jemput-Datang/?to=Pak%20Long%20Sekeluarga
 
 - **Ketuk-ketuk buka tingkap intro**: tap to knock (soft wood-knock sound and a short vibration on Android), wooden shutters swing open with a little give and rebound, the curtains (hung in front of the frame) sway in the draught, a warm light blooms and the view moves through the window.
 - **Moving backgrounds**: a slow-drifting cloud sky behind the scene and a dusk sky with fireflies behind the closing "Terima kasih". Both are short seamless loops, muted and inline, and only play while on screen.
-- **3D depth** (`css/depth.css` + `js/depth.js`, no libraries): the hero is built from layers at different depths (sky, scenery, names, curtains) that drift at different speeds when you scroll or tilt your phone (on iPhone the first tap asks for motion access). Further down, the couple card unfolds, the aturcara rows and countdown tiles flip over, the map opens like a book cover, the doa comes forward and the contact cards swing in like doors. With "Reduce motion" on, all of it stays but much gentler.
+- **3D depth** (`css/depth.css` + `js/depth.js`, no libraries): the hero is built from layers at different depths (sky, scenery, names, curtains) that drift at different speeds when you scroll or tilt your phone (on iPhone the first tap asks for motion access). Further down, the couple card unfolds, the countdown tiles flip over, the map opens like a book cover, the doa comes forward and the contact cards swing in like doors. With "Reduce motion" on, all of it stays but much gentler.
 - **Hand-written names**: "Insyirah & Afif" is revealed like a pen stroke, then the date.
-- Greeting, couple, live countdown to 10 April 2027, aturcara (schedule), location with Waze and Google Maps buttons, doa, WhatsApp and call buttons for the family, bottom menu.
+- Greeting, couple, live countdown to 10 April 2027, location with Waze and Google Maps buttons, doa, WhatsApp and call buttons for the family, bottom menu.
 - **Background song** ("Satu Shaf Di Belakangku", `assets/audio/satu-shaf.mp3`) that loops after the first tap; the spinning disc turns it off and on.
 - **BM / EN** language toggle and a **larger text** toggle.
 - Falling blossom petals and butterflies once the card is open.
