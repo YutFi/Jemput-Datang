@@ -1,4 +1,4 @@
-# Jemput Datang · Walimatul Urus Insyirah & Afif
+# Jemput Datang · Majlis Kesyukuran Insyirah & Afif
 
 [![Live invitation](https://img.shields.io/badge/Buka%20Kad-yutfi.github.io%2FJemput--Datang-1F5C40?style=for-the-badge)](https://yutfi.github.io/Jemput-Datang/)
 
@@ -29,7 +29,7 @@ https://yutfi.github.io/Jemput-Datang/?to=Pak%20Long%20Sekeluarga
 - **BM / EN** language toggle and a **larger text** toggle.
 - Falling blossom petals and butterflies once the card is open.
 - **Add to Calendar**: `assets/insyirah-afif.ics` (opens the phone's calendar, with a 1-day reminder) plus a Google Calendar link, in the Lokasi section.
-- **Share preview**: Open Graph and Twitter tags with `assets/img/og-image.jpg` (1200x630) so the WhatsApp link preview shows the names and date.
+- **Share preview**: Open Graph and Twitter tags with `assets/img/og-image.jpg` (1200x630) so the WhatsApp link preview shows the names and date. To change the words on that picture, edit `tools/og-image.html` and run `node tools/make_og.mjs` (then bump the `?v=` number after `og-image.jpg` in `index.html` so WhatsApp fetches the new picture).
 - Short moments of petals and gold shimmer (hero opening, couple card, thank-you), and a "Ketuk untuk dengar muzik" bubble when the song is not playing yet.
 - Digital card by Annur Daniela.
 
@@ -91,4 +91,5 @@ assets/audio/              background song
 tools/make_videos.py       generator for the two videos
 tools/scene-source.html    source of the painted scene
 tools/prerender_scene.mjs  renders scene-source.html to assets/img/scene.webp
+tools/og-image.html        source of the link-share picture; tools/make_og.mjs renders it
 ```

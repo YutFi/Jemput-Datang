@@ -1,21 +1,21 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Jemput Datang//Walimatul Urus Insyirah & Afif//MS
+PRODID:-//Jemput Datang//Majlis Kesyukuran Insyirah & Afif//MS
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:walimatul-urus-insyirah-afif-20270410@yutfi.github.io
+UID:majlis-kesyukuran-insyirah-afif-20270410@yutfi.github.io
 DTSTAMP:20261207T000000Z
 DTSTART:20270410T030000Z
 DTEND:20270410T100000Z
-SUMMARY:Walimatul Urus Insyirah & Afif
-DESCRIPTION:Jemputan Walimatul Urus Insyirah & Afif. 11.00 pagi - 6.00 petang. Kediaman pengantin perempuan. Maklumat penuh: https://yutfi.github.io/Jemput-Datang/
+SUMMARY:Majlis Kesyukuran Insyirah & Afif
+DESCRIPTION:Jemputan Majlis Kesyukuran Insyirah & Afif. 11.00 pagi - 6.00 petang. Kediaman pengantin perempuan. Maklumat penuh: https://yutfi.github.io/Jemput-Datang/
 LOCATION:Lot 7889\, Taman Teguh\, Chat Rimau\, Tanah Merah\, Kelantan
 URL:https://yutfi.github.io/Jemput-Datang/
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Esok: Walimatul Urus Insyirah & Afif
+DESCRIPTION:Esok: Majlis Kesyukuran Insyirah & Afif
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

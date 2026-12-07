@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Source of assets/img/og-image.jpg (the picture WhatsApp / social apps show when the link is shared, 1200x630).
+     Edit the words here, then:  python3 -m http.server 8765  and  node tools/make_og.mjs -->
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#FBF8F1}
+  .pic{position:absolute;left:0;top:0;width:1200px;height:630px;
+    background:url(../assets/img/scene.webp) 50% 72%/ 1200px auto no-repeat, url(../assets/img/sky-poster.jpg) 50% 30%/ cover no-repeat}
+  .fade{position:absolute;inset:0;background:linear-gradient(90deg,#FBF8F1 0,#FBF8F1 46%,rgba(251,248,241,.9) 52%,rgba(251,248,241,0) 68%)}
+  .frame{position:absolute;left:44px;top:44px;width:640px;height:542px;border:2px solid rgba(110,150,125,.55);border-radius:6px}
+  .frame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(190,170,110,.5)}
+  .txt{position:absolute;left:44px;top:44px;width:644px;height:546px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#3A4A3F}
+  .eb{font:500 31px 'Cormorant Garamond',serif;letter-spacing:7px;color:#5B6B5F;text-transform:uppercase;margin-top:-8px}
+  .nm{font:400 84px/1.1 'Pinyon Script',cursive;margin:2px 0 0;background:linear-gradient(100deg,#3E6E52 30%,#C9A04F 46%,#E9D5A0 50%,#C9A04F 54%,#3E6E52 72%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:6px 10px 18px;white-space:nowrap}
+  .rule{width:200px;height:2px;margin:22px 0 28px;background:linear-gradient(90deg,transparent,#C9A04F,transparent)}
+  .dt{font:600 41px 'Cormorant Garamond',serif;color:#2E3A32}
+  .pl{font:italic 500 29px 'Cormorant Garamond',serif;letter-spacing:4px;color:#5B6B5F;margin-top:10px}
+</style>
+<div class="pic"></div><div class="fade"></div><div class="frame"></div>
+<div class="txt">
+  <div class="eb">Majlis Kesyukuran</div>
+  <div class="nm">Insyirah &amp; Afif</div>
+  <div class="rule"></div>
+  <div class="dt">Sabtu, 10 April 2027</div>
+  <div class="pl">Tanah Merah, Kelantan</div>
+</div>

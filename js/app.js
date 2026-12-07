@@ -1,4 +1,4 @@
-/* Jemputan Walimatul Urus · Insyirah & Afif — behaviour
+/* Jemputan Majlis Kesyukuran · Insyirah & Afif — behaviour
    (window intro, reveal-on-scroll, countdown, language, ambient sound, video control) */
 (function () {
   'use strict';
