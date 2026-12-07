@@ -169,7 +169,6 @@ input::placeholder,textarea::placeholder{color:#6E8A79}
    SECTIONS
    ===================================================================== */
 .sec{position:relative;overflow:hidden;padding:84px 30px;background:var(--paper)}
-.sec-alt{background:var(--paper2)}
 .col{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .corner{position:absolute;pointer-events:none}
 .c-tl{top:-10px;left:-14px}
@@ -273,20 +272,6 @@ a.btn-g:hover{color:#fff}
 /* doa */
 .quote{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:calc(19px*var(--fs));line-height:1.65;color:var(--soft)}
 .cite{margin:0;font-size:calc(12.5px*var(--fs));letter-spacing:1px;color:var(--soft)}
-
-/* guestbook */
-.formcard{width:100%;padding:20px 18px;border-radius:6px;background:rgba(255,255,255,.82);box-shadow:0 10px 30px rgba(80,90,70,.10);border:1px solid #E6E0D0;display:flex;flex-direction:column;gap:12px}
-.formcard label{display:flex;flex-direction:column;gap:6px;text-align:left;font-size:calc(13px*var(--fs));font-weight:700;color:var(--soft)}
-.formcard input,.formcard textarea{height:48px;padding:0 16px;border:1px solid #D6DDCF;border-radius:14px;background:#fff;font:inherit;font-size:max(16px,calc(16px*var(--fs)));font-weight:400;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.formcard textarea{height:100px;padding:12px 16px;resize:none}
-.formcard input:focus,.formcard textarea:focus{outline:none;border-color:var(--c3);box-shadow:0 0 0 3px rgba(63,138,95,.18)}
-.wishes{width:100%;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;text-align:left;padding:2px}
-.wish{padding:14px 16px;border-radius:4px;background:#fff;border:1px solid #E6E0D0;display:flex;gap:12px;animation:wishIn .6s var(--ease-out) both}
-@keyframes wishIn{0%{opacity:0;transform:translateY(12px) scale(.97)}100%{opacity:1;transform:none}}
-.wish .av{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#A9C8A0;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-.wish .tx{display:flex;flex-direction:column;gap:2px}
-.wish .tx b{font-size:calc(14px*var(--fs));color:var(--ink)}
-.wish .tx span{font-family:'Cormorant Garamond',serif;font-size:calc(17px*var(--fs));line-height:1.45;color:var(--soft)}
 
 /* contact */
 .contacts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

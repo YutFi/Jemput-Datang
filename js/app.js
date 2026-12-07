@@ -1,15 +1,10 @@
 /* Jemputan Walimatul Urus · Insyirah & Afif — behaviour
-   (window intro, reveal-on-scroll, countdown, language, guestbook, ambient sound, video control) */
+   (window intro, reveal-on-scroll, countdown, language, ambient sound, video control) */
 (function () {
   'use strict';
 
   // ---------------------------------------------------------------- settings
-  var UCAPAN_API = 'TAMPAL_URL_WEB_APP_DI_SINI';   // Google Apps Script web-app URL for the guestbook (optional)
   var EVENT_AT = '2027-04-10T11:00:00+08:00';
-  var DEFAULT_WISHES = [
-    { name: 'Contoh: Keluarga Pak Long', msg: 'Selamat pengantin baru! Semoga bahagia hingga ke Jannah.' },
-    { name: 'Contoh: Rakan sekerja', msg: 'Barakallahu lakuma. Semoga dipermudahkan segala urusan.' }
-  ];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -18,7 +13,7 @@
   var saveData = navigator.connection && navigator.connection.saveData;
 
   var kad = $('#kad'), hero = $('#utama'), bar = $('#bar'), petals = $('#petals');
-  var state = { lang: 'ms', big: false, music: false, guest: null, wishes: [] };
+  var state = { lang: 'ms', big: false, music: false, guest: null };
 
   // small seeded random so the painted scenery is the same on every visit
   var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
@@ -54,8 +49,6 @@
     document.documentElement.lang = en ? 'en' : 'ms';
     $('#lang-label').textContent = en ? 'BM' : 'EN';
     $('#b-lang').setAttribute('aria-label', en ? 'Tukar ke Bahasa Melayu' : 'Switch to English');
-    $('#f-name').placeholder = en ? 'Your name' : 'Nama anda';
-    $('#f-msg').placeholder = en ? 'Write your prayers and wishes for the couple' : 'Tulis doa dan ucapan untuk pengantin';
     $('#open-btn').setAttribute('aria-label', en ? 'Open the window' : 'Buka tingkap jemputan');
     paintGuest(); paintMusic();
   }
@@ -88,38 +81,6 @@
     $('#cd-after').hidden = !(now >= day0 + 86400000);
   }
   tickCountdown(); setInterval(tickCountdown, 1000);
-
-  // ---------------------------------------------------------------- guestbook
-  var live = UCAPAN_API.indexOf('http') === 0;
-  state.wishes = live ? [] : DEFAULT_WISHES.slice();
-  function paintWishes(fresh) {
-    var box = $('#wishes'); box.textContent = '';
-    state.wishes.forEach(function (w, i) {
-      var row = document.createElement('div'); row.className = 'wish';
-      if (!(fresh && i === 0)) row.style.animation = 'none';
-      var av = document.createElement('span'); av.className = 'av';
-      av.textContent = ((w.name.replace('Contoh: ', '').trim()[0]) || '?').toUpperCase();
-      var tx = document.createElement('span'); tx.className = 'tx';
-      var b = document.createElement('b'); b.textContent = w.name; var m = document.createElement('span'); m.textContent = w.msg;
-      tx.appendChild(b); tx.appendChild(m); row.appendChild(av); row.appendChild(tx); box.appendChild(row);
-    });
-  }
-  paintWishes();
-  if (live) fetch(UCAPAN_API).then(function (r) { return r.json(); }).then(function (d) {
-    if (d && d.ok && Array.isArray(d.wishes)) { state.wishes = d.wishes.map(function (w) { return { name: String(w.name || ''), msg: String(w.msg || '') }; }); paintWishes(); }
-  }).catch(function () {});
-  $('#f-send').addEventListener('click', function () {
-    var nEl = $('#f-name'), mEl = $('#f-msg'), n = nEl.value.trim(), m = mEl.value.trim();
-    if (!n || !m) { (n ? mEl : nEl).focus(); return; }
-    state.wishes.unshift({ name: n, msg: m }); nEl.value = ''; mEl.value = ''; paintWishes(true);
-    if (!live) return;
-    fetch(UCAPAN_API, { method: 'POST', body: JSON.stringify({ name: n, msg: m }) }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.ok) throw new Error('fail');
-    }).catch(function () {
-      state.wishes = state.wishes.filter(function (w) { return !(w.name === n && w.msg === m); }); paintWishes(); nEl.value = n; mEl.value = m;
-      alert(state.lang === 'en' ? 'Sorry, your message could not be sent. Please try again.' : 'Maaf, ucapan anda tidak dapat dihantar. Sila cuba lagi.');
-    });
-  });
 
   // ---------------------------------------------------------------- ambient sound (synthesised, no audio files)
   var ctx, master, birdT, songT;
