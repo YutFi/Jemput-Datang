@@ -12,6 +12,7 @@
   // iPhone "Reduce Motion" is switched on by many people, so it only tones the intro down (see css);
   // it no longer turns the animations and videos off.
   var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);   // only used to slow the auto-slide
 
   var kad = $('#kad'), hero = $('#utama'), bar = $('#bar'), petals = $('#petals');
   var state = { lang: 'ms', big: false, music: false, guest: null };
@@ -160,6 +161,42 @@
   window.scrollTo(0, 0);
   function unlock() { locked = false; document.documentElement.classList.remove('is-locked'); document.body.classList.remove('is-locked'); }
 
+  // After the names have been written, the card slides down on its own to the invitation text.
+  // Own requestAnimationFrame easing (CSS smooth-scroll is inconsistent on iOS Safari). Any touch, wheel,
+  // key or manual scroll by the guest cancels it at once. Runs with Reduce Motion too, just a little slower.
+  var AUTO_WAIT = 5200, AUTO_MS = 2600, autoTimer = 0, autoRaf = 0, autoY = 0, autoOn = false;
+  var CANCEL_EV = ['touchstart', 'pointerdown', 'mousedown', 'wheel', 'keydown'];
+  function stopAuto() {
+    clearTimeout(autoTimer); cancelAnimationFrame(autoRaf); autoOn = false;
+    CANCEL_EV.forEach(function (t) { window.removeEventListener(t, stopAuto, true); });
+    window.removeEventListener('scroll', onAutoScroll);
+    document.documentElement.style.scrollBehavior = '';
+  }
+  function onAutoScroll() { if (autoOn && Math.abs(window.pageYOffset - autoY) > 3) stopAuto(); }   // moved by something other than us
+  function armAutoSlide() {
+    if (window.pageYOffset > 40) return;                       // already scrolled (e.g. page restored)
+    CANCEL_EV.forEach(function (t) { window.addEventListener(t, stopAuto, { capture: true, passive: true }); });
+    autoTimer = setTimeout(slideDown, AUTO_WAIT);
+  }
+  function slideDown() {
+    var next = $('#s1'); if (!next) return stopAuto();
+    var from = window.pageYOffset, to = Math.round(next.getBoundingClientRect().top + from - 12), dist = to - from;
+    if (dist < 40) return stopAuto();
+    var dur = reduceMotion ? AUTO_MS + 600 : AUTO_MS, t0 = 0;
+    autoOn = true; autoY = from;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.addEventListener('scroll', onAutoScroll, { passive: true });
+    function ease(p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }   // easeInOutCubic: starts and ends softly
+    function step(ts) {
+      if (!autoOn) return;
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      autoY = Math.round(from + dist * ease(p));
+      window.scrollTo(0, autoY);
+      if (p < 1) autoRaf = requestAnimationFrame(step); else stopAuto();
+    }
+    autoRaf = requestAnimationFrame(step);
+  }
   function beginOpen(ev) {
     if (began) return; began = true;
     startAudio(); playMusic();
@@ -174,7 +211,7 @@
     }, 1150);
     setTimeout(function () { hero.classList.add('is-through'); }, 2650);                                    // camera moves through the window
     setTimeout(function () { hero.classList.add('is-opened'); bar.classList.add('on'); petals.classList.add('on'); }, 3500); // names are written, the couple arrive
-    setTimeout(unlock, 3800);
+    setTimeout(function () { unlock(); armAutoSlide(); }, 3800);
     setTimeout(function () { roomEl.hidden = true; }, 5800);
   }
   openBtn.addEventListener('click', beginOpen);
