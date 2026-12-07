@@ -22,6 +22,7 @@ https://yutfi.github.io/Jemput-Datang/?to=Pak%20Long%20Sekeluarga
 
 - **Ketuk-ketuk buka tingkap intro**: tap to knock (soft wood-knock sound and a short vibration on Android), wooden shutters swing open with a little give and rebound, the curtains (hung in front of the frame) sway in the draught, a warm light blooms and the view moves through the window.
 - **Moving backgrounds**: a slow-drifting cloud sky behind the scene and a dusk sky with fireflies behind the closing "Terima kasih". Both are short seamless loops, muted and inline, and only play while on screen.
+- **3D depth** (`css/depth.css` + `js/depth.js`, no libraries): the hero is built from layers at different depths (sky, scenery, names, curtains) that drift at different speeds when you scroll or tilt your phone (on iPhone the first tap asks for motion access). Further down, the couple card unfolds, the aturcara rows and countdown tiles flip over, the map opens like a book cover, the doa comes forward and the contact cards swing in like doors. With "Reduce motion" on, all of it stays but much gentler.
 - **Hand-written names**: "Insyirah & Afif" is revealed like a pen stroke, then the date.
 - Greeting, couple, live countdown to 10 April 2027, aturcara (schedule), location with Waze and Google Maps buttons, doa, WhatsApp and call buttons for the family, bottom menu.
 - **Background song** ("Satu Shaf Di Belakangku", `assets/audio/satu-shaf.mp3`) that loops after the first tap; the spinning disc turns it off and on.
@@ -81,7 +82,9 @@ node tools/prerender_scene.mjs    # needs Chrome and the local server above on p
 ```
 index.html                 page structure and SVG illustrations
 css/style.css              design, window intro, reveal animations
-js/app.js                  intro sequence, countdown, language, sound, video control
+css/depth.css              3D reveals, card folds, parallax layers
+js/app.js                  intro sequence, countdown, language, sound, video control, auto-slide
+js/depth.js                parallax (tilt and scroll) and section depth
 assets/video/              looping background videos (.mp4 + .webm)
 assets/img/                posters and the pre-rendered scene
 assets/audio/              background song

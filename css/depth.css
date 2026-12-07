@@ -1,0 +1,82 @@
+/* =====================================================================
+   DEPTH: 2.5D parallax, 3D reveals and the card-fold (kept apart from style.css).
+   js/depth.js moves the layers (tilt + scroll); this file sets how they look.
+   Only transform / opacity / the individual `translate` and `scale` properties are
+   animated, so it stays on the GPU and smooth on mid-range iPhones and Androids.
+   ===================================================================== */
+
+/* ---------- hero: layers sit at different depths (far sky, mid scenery, near title and curtains) ----------
+   A little overscan (scale) keeps edges covered while the layers drift. */
+.stage .bg-video{scale:1.07}
+.stage img.layer,.stage svg.layer{scale:1.05}
+.htitle,.curtain{will-change:translate}
+.stage .bg-video,.stage .layer{will-change:translate}
+
+/* ---------- section scenery: slow washes and florals drift at their own speed as you scroll ----------
+   --dy runs from -1 (section below the screen) to 1 (above it); js/depth.js sets it per element. */
+.wash{transform:translate3d(0,calc(var(--dy,0)*-46px),0)}
+@keyframes cornerSway{0%{translate:0 calc(var(--dy,0)*22px)}100%{translate:3px calc(var(--dy,0)*22px + 4px)}}
+.c-br{translate:0 calc(var(--dy,0)*22px)}
+.end-video{scale:1.12;translate:0 calc(var(--dy,0)*-34px)}
+
+/* ---------- reveal: each block swings up out of the distance (camera push-in) ---------- */
+.rv{perspective:900px;perspective-origin:50% 30%}
+.rv>*{transform:translate3d(0,30px,-110px) rotateX(9deg);transform-origin:50% 100%;
+  transition:opacity 1.2s ease,transform 1.5s cubic-bezier(.16,.84,.3,1)}
+.rv.in>*{transform:none}
+
+/* ---------- the couple card unfolds like a real card opening (hinged at the top) ---------- */
+.sec-names .rv{perspective:1100px;perspective-origin:50% 0}
+.sec-names .rv>.namecard{transform-origin:50% 0;transform:rotateX(-64deg) translate3d(0,0,-40px);
+  transition:opacity 1s ease,transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.sec-names .rv.in>.namecard{transform:none}
+
+/* ---------- scroll tilt: cards lean a few degrees as they pass, and lie flat when they sit in the middle of the screen ---------- */
+.namecard,.mapbox,.ccard,.cd{rotate:1 0 0 calc(var(--dy,0)*6deg)}
+.h2{translate:0 calc(var(--dy,0)*-6px)}
+
+/* ---------- aturcara: each programme row flips down like a calendar leaf, one after another ---------- */
+.timeline{perspective:800px;perspective-origin:50% 0}
+.rv .tl{opacity:0;transform:rotateX(-78deg);transform-origin:50% 0;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in .tl{opacity:1;transform:none}
+.rv.in .tl:nth-child(1){transition-delay:.7s}.rv.in .tl:nth-child(2){transition-delay:1.2s}.rv.in .tl:nth-child(3){transition-delay:1.7s}
+.rv.in .tl:nth-child(4){transition-delay:2.2s}.rv.in .tl:nth-child(5){transition-delay:2.7s}
+
+/* ---------- countdown: the four tiles flip over like a clock ---------- */
+.countdown{perspective:700px;perspective-origin:50% 0}
+.rv .cd{opacity:0;transform:rotateX(-85deg);transform-origin:50% 0;transition:opacity .6s ease,transform 1s cubic-bezier(.2,.9,.3,1.2)}
+.rv.in .cd{opacity:1;transform:none}
+.rv.in .cd:nth-child(1){transition-delay:.3s}.rv.in .cd:nth-child(2){transition-delay:.5s}.rv.in .cd:nth-child(3){transition-delay:.7s}.rv.in .cd:nth-child(4){transition-delay:.9s}
+
+/* ---------- lokasi: the map opens like the cover of a book, hinged on its left edge ---------- */
+.mapbox{transform-origin:0 50%;transform:rotateY(-72deg);opacity:0;transition:opacity .8s ease,transform 1.7s cubic-bezier(.2,.8,.2,1)}
+.rv.in .mapbox{transform:none;opacity:1}
+.loc-title{translate:0 calc(var(--dy,0)*-4px)}
+
+/* ---------- doa: the Arabic comes forward out of the page, the translation sits a little behind ---------- */
+.ar-doa{text-shadow:0 1px 0 rgba(255,255,255,.95),0 7px 16px rgba(62,110,82,.2);translate:0 calc(var(--dy,0)*-12px)}
+.rv>.ar-doa{transform:translate3d(0,46px,-240px) rotateX(16deg);transition:opacity 1.6s ease,transform 1.9s cubic-bezier(.16,.84,.3,1)}
+.rv.in>.ar-doa{transform:none}
+.quote{translate:0 calc(var(--dy,0)*-5px)}
+
+/* ---------- contacts: the two cards swing in like gatefold doors ---------- */
+.contacts{perspective:800px}
+.rv .ccard{opacity:0;transition:opacity .8s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.rv .ccard:nth-child(1){transform-origin:0 50%;transform:rotateY(-78deg)}
+.rv .ccard:nth-child(2){transform-origin:100% 50%;transform:rotateY(78deg);transition-delay:.15s}
+.rv.in .ccard{opacity:1;transform:none}
+
+/* ---------- Reduce Motion: keep the 3D feel, just much gentler ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rv>*{transform:translate3d(0,14px,-30px) rotateX(3deg)}
+  .rv.in>*{transform:none}
+  .sec-names .rv>.namecard{transform:rotateX(-22deg)}
+  .sec-names .rv.in>.namecard{transform:none}
+  .rv .tl{transform:rotateX(-28deg)}
+  .rv .cd{transform:rotateX(-30deg)}
+  .mapbox{transform:rotateY(-26deg)}
+  .rv>.ar-doa{transform:translate3d(0,16px,-70px) rotateX(5deg)}
+  .rv .ccard:nth-child(1){transform:rotateY(-28deg)}
+  .rv .ccard:nth-child(2){transform:rotateY(28deg)}
+  .rv.in .tl,.rv.in .cd,.rv.in .mapbox,.rv.in>.ar-doa,.rv.in .ccard,.rv.in .ccard:nth-child(1),.rv.in .ccard:nth-child(2),.rv.in>*{transform:none}
+}
