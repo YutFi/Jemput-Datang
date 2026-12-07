@@ -97,7 +97,22 @@
     var en = state.lang === 'en';
     $('#b-music').setAttribute('aria-label', state.music ? (en ? 'Stop music' : 'Hentikan muzik') : (en ? 'Play music' : 'Mainkan muzik'));
     $('#disc-spin').classList.toggle('spin', state.music);
+    if (state.music) hideHint();
   }
+  // "Ketuk untuk dengar muzik": iPhones only start sound after a tap, so if the song isn't playing once the card has
+  // opened, a small bubble points at the music disc. It goes away on a tap, when music starts, or after a few seconds.
+  var hintEl = $('#music-hint'), hintTimer;
+  function showHint() {
+    if (!hintEl || state.music || !musicWanted) return;
+    hintEl.hidden = false; hintEl.classList.remove('out'); $('#b-music').classList.add('attn');
+    clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 9000);
+  }
+  function hideHint() {
+    if (!hintEl || hintEl.hidden) return;
+    clearTimeout(hintTimer); $('#b-music').classList.remove('attn'); hintEl.classList.add('out');
+    setTimeout(function () { hintEl.hidden = true; }, 500);
+  }
+  if (hintEl) hintEl.addEventListener('click', function () { setMusic(true); hideHint(); });
   $('#b-music').addEventListener('click', function () { setMusic(!(musicWanted && !bgm.paused)); });
   if (bgm) {
     bgm.volume = 0.7;
@@ -210,7 +225,9 @@
       openingEl.classList.remove('knock'); hero.classList.add('is-opening'); whooshSound(); vibrate([30, 40, 70]);
     }, 1150);
     setTimeout(function () { hero.classList.add('is-through'); }, 2650);                                    // camera moves through the window
-    setTimeout(function () { hero.classList.add('is-opened'); bar.classList.add('on'); petals.classList.add('on'); }, 3500); // names are written, the couple arrive
+    setTimeout(function () { hero.classList.add('is-opened'); bar.classList.add('on'); petals.classList.add('on'); setTimeout(showHint, 700);
+      burst(hero, { petals: 7 }); }, 3500); // names are written, the couple arrive
+    setTimeout(function () { burst(hero, { sparks: 11, area: [.08, .08, .92, .3] }); }, 6700);   // gold shimmer as the names finish
     setTimeout(function () { unlock(); armAutoSlide(); }, 3800);
     setTimeout(function () { roomEl.hidden = true; }, 5800);
   }
@@ -259,6 +276,90 @@
       if (document.hidden) vids.forEach(function (v) { v.pause(); });
       else vids.forEach(function (v) { var r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) play(v); });
     });
+  })();
+
+  // ---------------------------------------------------------------- a few quiet moments of petals / gold shimmer
+  // Short bursts only (hero opening, the couple card, the thank-you, an RSVP "Hadir"). Elements animate transform/opacity
+  // only, are capped at ~15, and are removed afterwards. Reduce Motion keeps them but with fewer, slower pieces.
+  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), fxBusy = 0;
+  function burst(host, o) {
+    if (!host || document.hidden || saveData || fxBusy > 1) return;
+    var layer = host.querySelector(':scope > .fx');
+    if (!layer) { layer = document.createElement('div'); layer.className = 'fx'; layer.setAttribute('aria-hidden', 'true'); host.appendChild(layer); }
+    var w = host.clientWidth, h = host.clientHeight, k = reduceMotion ? 0.45 : 1, html = '', i, maxT = 0;
+    var np = Math.min(14, Math.round((o.petals || 0) * k)), ns = Math.min(12, Math.round((o.sparks || 0) * k));
+    var a = o.area || [.05, .05, .95, .95], fall = Math.min(h, 760) * 0.9;
+    for (i = 0; i < np; i++) {
+      var s = 12 + Math.round(Math.random() * 10), d = 5 + Math.random() * 3, dl = Math.random() * 1.8; maxT = Math.max(maxT, d + dl);
+      var body = i % 3 === 0
+        ? '<use href="#blossom" transform="translate(12 12) scale(1.05)"/>'
+        : '<path d="M12 2 C17 6 17 15 12 22 C7 15 7 6 12 2 Z" fill="#F7E3DF" stroke="#E2C3BD" stroke-width=".8"/>';
+      html += '<span class="fx-p" style="--x:' + Math.round(Math.random() * Math.max(10, w - 24)) + 'px;--dx:' + Math.round(-50 + Math.random() * 100) + 'px;--h:' + Math.round(fall) +
+        'px;--r:' + Math.round(180 + Math.random() * 200) + 'deg;--d:' + d.toFixed(1) + 's;--dl:' + dl.toFixed(1) + 's"><svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24">' + body + '</svg></span>';
+    }
+    for (i = 0; i < ns; i++) {
+      var z = 10 + Math.round(Math.random() * 12), d2 = 2.2 + Math.random() * 1.2, dl2 = Math.random() * 2.2; maxT = Math.max(maxT, d2 + dl2);
+      html += '<span class="fx-s" style="--x:' + Math.round(w * (a[0] + Math.random() * (a[2] - a[0]))) + 'px;--y:' + Math.round(h * (a[1] + Math.random() * (a[3] - a[1]))) +
+        'px;--d:' + d2.toFixed(1) + 's;--dl:' + dl2.toFixed(1) + 's"><svg width="' + z + '" height="' + z + '" viewBox="0 0 20 20" fill="#E3BE6A"><use href="#sparkle"/></svg></span>';
+    }
+    if (!html) return;
+    fxBusy++; layer.insertAdjacentHTML('beforeend', html);
+    setTimeout(function () { layer.innerHTML = ''; fxBusy--; }, Math.ceil(maxT * 1000) + 300);
+  }
+  (function fxMoments() {
+    if (!('IntersectionObserver' in window)) return;
+    var moments = { s2: { petals: 8, sparks: 10, area: [.1, .12, .9, .88], wait: 1000 }, s10: { sparks: 12, area: [.1, .32, .9, .78], wait: 900 } };
+    var mio = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        mio.unobserve(en.target); var m = moments[en.target.id];
+        setTimeout(function () { burst(en.target, m); }, m.wait);
+      });
+    }, { threshold: 0.5 });
+    Object.keys(moments).forEach(function (id) { var el = document.getElementById(id); if (el) mio.observe(el); });
+  })();
+
+  // ---------------------------------------------------------------- RSVP: opens a prefilled WhatsApp message to the bride's parents
+  (function rsvp() {
+    var form = $('#rsvp'); if (!form) return;
+    var nameEl = $('#rsvp-name'), paxEl = $('#pax'), err = $('#rsvp-err'), yes = $('#rsvp-yes'), no = $('#rsvp-no'), segs = $$('.seg button', form);
+    var pax = 1, to = segs[0].getAttribute('data-to'), toName = segs[0].getAttribute('data-nm');
+    if (state.guest) nameEl.value = state.guest;
+    function setPax(n) { pax = Math.max(1, Math.min(20, n)); paxEl.textContent = pax; links(); }
+    function message(attending) {
+      var en = state.lang === 'en', n = nameEl.value.trim();
+      if (en) return attending
+        ? 'Assalamualaikum ' + toName + '. This is ' + n + '. I would love to confirm that I will attend the wedding of Insyirah & Afif on Saturday, 10 April 2027, God willing. Number of guests: ' + pax + '. Thank you!'
+        : 'Assalamualaikum ' + toName + '. This is ' + n + '. I am sorry to let you know that I am unable to attend the wedding of Insyirah & Afif on 10 April 2027. Congratulations and best wishes to the couple.';
+      return attending
+        ? 'Assalamualaikum ' + toName + '. Saya ' + n + ' ingin mengesahkan kehadiran ke Walimatul Urus Insyirah & Afif pada Sabtu, 10 April 2027, insya-Allah. Bilangan tetamu: ' + pax + ' orang. Terima kasih.'
+        : 'Assalamualaikum ' + toName + '. Saya ' + n + ' ingin memaklumkan bahawa saya tidak dapat hadir ke Walimatul Urus Insyirah & Afif pada 10 April 2027. Mohon maaf, semoga majlis berjalan lancar. Doa restu untuk pengantin.';
+    }
+    function links() {
+      yes.href = 'https://wa.me/' + to + '?text=' + encodeURIComponent(message(true));
+      no.href = 'https://wa.me/' + to + '?text=' + encodeURIComponent(message(false));
+    }
+    function guard(e, attending) {
+      if (!nameEl.value.trim()) {
+        e.preventDefault(); err.hidden = false; nameEl.focus(); return false;
+      }
+      err.hidden = true; links();
+      if (attending) burst($('#s8'), { petals: 14, sparks: 6, area: [.1, .1, .9, .9] });
+      return true;
+    }
+    yes.addEventListener('click', function (e) { guard(e, true); });
+    no.addEventListener('click', function (e) { guard(e, false); });
+    nameEl.addEventListener('input', function () { if (nameEl.value.trim()) err.hidden = true; links(); });
+    $('#pax-minus').addEventListener('click', function () { setPax(pax - 1); });
+    $('#pax-plus').addEventListener('click', function () { setPax(pax + 1); });
+    segs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        segs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+        to = b.getAttribute('data-to'); toName = b.getAttribute('data-nm'); links();
+      });
+    });
+    $('#b-lang').addEventListener('click', links);
+    links();
   })();
 
   paintLang();
