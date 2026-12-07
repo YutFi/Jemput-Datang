@@ -97,7 +97,6 @@
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10 H20.5 M8 3 V7 M16 3 V7"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.5 V6 a2 2 0 0 1 2 -2 H18 a2 2 0 0 1 2 2 V14 a2 2 0 0 1 -2 2 H8 Z"/><path d="M8 9 H16 M8 12 H13"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5 H9 L10.5 8 L8 9.5 a11 11 0 0 0 6.5 6.5 L16 13.5 L20.5 15 V19 a1.5 1.5 0 0 1 -1.5 1.5 A16 16 0 0 1 3.5 5 A1.5 1.5 0 0 1 5 3.5 Z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 L11 15.5 L16 9"/></symbol>
     <symbol id="i-window"viewBox="0 0 24 24"><path d="M4 20 V6 a2 2 0 0 1 2 -2 H18 a2 2 0 0 1 2 2 V20 M12 4 V20 M4 20 H20"/></symbol>
   </defs>
 </svg>
@@ -349,37 +348,6 @@
     </div>
   </section>
 
-  <!-- ============================================================ RSVP (opens a prefilled WhatsApp message) -->
-  <section id="s8" class="sec">
-    <svg class="corner c-tr" aria-hidden="true" width="170" height="130" viewBox="0 0 170 130"><use href="#corner"/></svg>
-    <div class="rv col">
-      <p class="eyebrow"><span class="ms">sahkan kehadiran anda</span><span class="en">kindly let us know</span></p>
-      <h2 class="h2">RSVP</h2>
-      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
-      <p class="rsvp-note"><span class="ms">Pilih sama ada anda hadir. Mesej WhatsApp akan disediakan untuk anda hantar.</span><span class="en">Tell us if you can make it. A WhatsApp message will be ready for you to send.</span></p>
-      <form class="rsvp" id="rsvp" novalidate onsubmit="return false">
-        <label class="fld"><span class="fl"><span class="ms">Nama anda</span><span class="en">Your name</span></span>
-          <input type="text" id="rsvp-name" autocomplete="name" maxlength="60" placeholder="Nama / Name"></label>
-        <div class="fld"><span class="fl"><span class="ms">Bilangan tetamu (termasuk anda)</span><span class="en">Number of guests (including you)</span></span>
-          <div class="stepper" role="group">
-            <button type="button" id="pax-minus" aria-label="Kurangkan">&minus;</button>
-            <output id="pax" aria-live="polite">1</output>
-            <button type="button" id="pax-plus" aria-label="Tambah">+</button>
-          </div></div>
-        <div class="fld"><span class="fl"><span class="ms">Hantar kepada</span><span class="en">Send to</span></span>
-          <div class="seg" role="radiogroup">
-            <button type="button" role="radio" aria-checked="true" class="on" data-to="601115363191" data-nm="Encik Ismail"><span class="ms">Ismail (bapa)</span><span class="en">Ismail (father)</span></button>
-            <button type="button" role="radio" aria-checked="false" data-to="60145482173" data-nm="Puan Harmalena"><span class="ms">Harmalena (ibu)</span><span class="en">Harmalena (mother)</span></button>
-          </div></div>
-        <p class="rsvp-err" id="rsvp-err" hidden><span class="ms">Sila isi nama anda dahulu.</span><span class="en">Please enter your name first.</span></p>
-        <div class="btn-row">
-          <a class="btn btn-g" id="rsvp-yes" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" class="ico w" aria-hidden="true"><use href="#i-chat"/></svg><span class="ms">Hadir</span><span class="en">Attending</span></a>
-          <a class="btn btn-o" id="rsvp-no" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-chat"/></svg><span class="ms">Tidak hadir</span><span class="en">Can't attend</span></a>
-        </div>
-      </form>
-    </div>
-  </section>
-
   <!-- ============================================================ CONTACT -->
   <section id="s9" class="sec">
     <div class="rv col">
@@ -424,7 +392,6 @@
 <nav class="bar" id="bar" aria-label="Menu kad">
   <a href="#s4"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-clock"/></svg><span class="ms">Aturcara</span><span class="en">Schedule</span></a>
   <a href="#s6"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-pin"/></svg><span class="ms">Lokasi</span><span class="en">Location</span></a>
-  <a href="#s8"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-check"/></svg>RSVP</a>
   <a href="#s9"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-phone"/></svg><span class="ms">Hubungi</span><span class="en">Contact</span></a>
   <button type="button" class="music-hint" id="music-hint" hidden><span class="ms">♪ Ketuk untuk dengar muzik</span><span class="en">♪ Tap to hear the music</span></button>
   <button type="button" class="disc" id="b-music" aria-label="Mainkan muzik"><span id="disc-spin"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1A1A1A"/><circle cx="20" cy="20" r="15" fill="none" stroke="#3A3A3A" stroke-width=".8"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#3A3A3A" stroke-width=".8"/><circle cx="20" cy="20" r="7" fill="#A9C8A0"/><circle cx="20" cy="20" r="1.6" fill="#fff"/></svg></span></button>

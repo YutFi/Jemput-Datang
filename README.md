@@ -28,9 +28,8 @@ https://yutfi.github.io/Jemput-Datang/?to=Pak%20Long%20Sekeluarga
 - **BM / EN** language toggle and a **larger text** toggle.
 - Falling blossom petals and butterflies once the card is open.
 - **Add to Calendar**: `assets/insyirah-afif.ics` (opens the phone's calendar, with a 1-day reminder) plus a Google Calendar link, in the Lokasi section.
-- **RSVP via WhatsApp**: guest name (from `?to=`, editable), number of guests, choose Ismail or Harmalena, then "Hadir" / "Tidak hadir" opens a prefilled `wa.me` message. No server or guestbook.
 - **Share preview**: Open Graph and Twitter tags with `assets/img/og-image.jpg` (1200x630) so the WhatsApp link preview shows the names and date.
-- Short moments of petals and gold shimmer (hero opening, couple card, thank-you, RSVP "Hadir"), and a "Ketuk untuk dengar muzik" bubble when the song is not playing yet.
+- Short moments of petals and gold shimmer (hero opening, couple card, thank-you), and a "Ketuk untuk dengar muzik" bubble when the song is not playing yet.
 - Digital card by Annur Daniela.
 
 ## Made for phones (iOS and Android)

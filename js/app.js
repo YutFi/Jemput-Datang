@@ -279,7 +279,7 @@
   })();
 
   // ---------------------------------------------------------------- a few quiet moments of petals / gold shimmer
-  // Short bursts only (hero opening, the couple card, the thank-you, an RSVP "Hadir"). Elements animate transform/opacity
+  // Short bursts only (hero opening, the couple card, the thank-you). Elements animate transform/opacity
   // only, are capped at ~15, and are removed afterwards. Reduce Motion keeps them but with fewer, slower pieces.
   var fxBusy = 0;
   function burst(host, o) {
@@ -317,49 +317,6 @@
       });
     }, { threshold: 0.5 });
     Object.keys(moments).forEach(function (id) { var el = document.getElementById(id); if (el) mio.observe(el); });
-  })();
-
-  // ---------------------------------------------------------------- RSVP: opens a prefilled WhatsApp message to the bride's parents
-  (function rsvp() {
-    var form = $('#rsvp'); if (!form) return;
-    var nameEl = $('#rsvp-name'), paxEl = $('#pax'), err = $('#rsvp-err'), yes = $('#rsvp-yes'), no = $('#rsvp-no'), segs = $$('.seg button', form);
-    var pax = 1, to = segs[0].getAttribute('data-to'), toName = segs[0].getAttribute('data-nm');
-    if (state.guest) nameEl.value = state.guest;
-    function setPax(n) { pax = Math.max(1, Math.min(20, n)); paxEl.textContent = pax; links(); }
-    function message(attending) {
-      var en = state.lang === 'en', n = nameEl.value.trim();
-      if (en) return attending
-        ? 'Assalamualaikum ' + toName + '. This is ' + n + '. I would love to confirm that I will attend the wedding of Insyirah & Afif on Saturday, 10 April 2027, God willing. Number of guests: ' + pax + '. Thank you!'
-        : 'Assalamualaikum ' + toName + '. This is ' + n + '. I am sorry to let you know that I am unable to attend the wedding of Insyirah & Afif on 10 April 2027. Congratulations and best wishes to the couple.';
-      return attending
-        ? 'Assalamualaikum ' + toName + '. Saya ' + n + ' ingin mengesahkan kehadiran ke Walimatul Urus Insyirah & Afif pada Sabtu, 10 April 2027, insya-Allah. Bilangan tetamu: ' + pax + ' orang. Terima kasih.'
-        : 'Assalamualaikum ' + toName + '. Saya ' + n + ' ingin memaklumkan bahawa saya tidak dapat hadir ke Walimatul Urus Insyirah & Afif pada 10 April 2027. Mohon maaf, semoga majlis berjalan lancar. Doa restu untuk pengantin.';
-    }
-    function links() {
-      yes.href = 'https://wa.me/' + to + '?text=' + encodeURIComponent(message(true));
-      no.href = 'https://wa.me/' + to + '?text=' + encodeURIComponent(message(false));
-    }
-    function guard(e, attending) {
-      if (!nameEl.value.trim()) {
-        e.preventDefault(); err.hidden = false; nameEl.focus(); return false;
-      }
-      err.hidden = true; links();
-      if (attending) burst($('#s8'), { petals: 14, sparks: 6, area: [.1, .1, .9, .9] });
-      return true;
-    }
-    yes.addEventListener('click', function (e) { guard(e, true); });
-    no.addEventListener('click', function (e) { guard(e, false); });
-    nameEl.addEventListener('input', function () { if (nameEl.value.trim()) err.hidden = true; links(); });
-    $('#pax-minus').addEventListener('click', function () { setPax(pax - 1); });
-    $('#pax-plus').addEventListener('click', function () { setPax(pax + 1); });
-    segs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        segs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
-        to = b.getAttribute('data-to'); toName = b.getAttribute('data-nm'); links();
-      });
-    });
-    $('#b-lang').addEventListener('click', links);
-    links();
   })();
 
   paintLang();
