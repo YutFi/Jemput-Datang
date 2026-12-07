@@ -15,25 +15,8 @@
   var kad = $('#kad'), hero = $('#utama'), bar = $('#bar'), petals = $('#petals');
   var state = { lang: 'ms', big: false, music: false, guest: null };
 
-  // small seeded random so the painted scenery is the same on every visit
+  // small seeded random so the falling petals are the same on every visit
   var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-
-  // ---------------------------------------------------------------- painted grass + meadow flowers
-  (function paintScenery() {
-    var grass = $('#grass'), meadow = $('#meadow'), d = '';
-    for (var i = 0; i < 90; i++) {
-      var x = Math.round(rnd() * 480), y = 640 + Math.round(rnd() * 220), s = rnd() < .5 ? 1 : -1;
-      d += 'M' + x + ' ' + y + ' q' + (s * 2) + ' -10 ' + (-s * 3) + ' -16 ';
-    }
-    var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); grass.appendChild(p);
-    var cols = ['#FFF4D6', '#F4D9D5', '#FFFFFF'];
-    for (var j = 0; j < 40; j++) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', Math.round(40 + rnd() * 400)); c.setAttribute('cy', 800 + Math.round(rnd() * 60));
-      c.setAttribute('r', (2.2 + Math.round(rnd() * 2) * 0.6).toFixed(1)); c.setAttribute('fill', cols[Math.floor(rnd() * 3)]);
-      meadow.appendChild(c);
-    }
-  })();
 
   // ---------------------------------------------------------------- guest name (?to=Nama)
   try { var q = new URLSearchParams(location.search).get('to'); if (q) state.guest = q; } catch (e) {}
@@ -88,7 +71,8 @@
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
+      ctx = new AC(); if (ctx.state === 'suspended') { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); }
+      master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
       var buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), ch = buf.getChannelData(0);
       for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
       var noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true;
@@ -141,6 +125,10 @@
       ns.connect(f); f.connect(g); g.connect(ctx.destination); ns.start(t); ns.stop(t + len);
     } catch (e) {}
   }
+  document.addEventListener('visibilitychange', function () {
+    if (!ctx) return;
+    try { if (document.hidden) ctx.suspend(); else if (state.music) ctx.resume(); } catch (e) {}
+  });
   function setMusic(on) { try { if (ctx) { if (on) ctx.resume(); else ctx.suspend(); } } catch (e) {} state.music = on; paintMusic(); }
   function paintMusic() {
     var en = state.lang === 'en';
@@ -168,33 +156,44 @@
     }, delay);
     ring(x, y, delay);
   }
+  // scroll lock that also holds on iOS Safari (where overflow:hidden alone is ignored)
+  var locked = true;
+  function stopScroll(e) { if (locked && e.cancelable) e.preventDefault(); }
+  document.addEventListener('touchmove', stopScroll, { passive: false });
+  document.addEventListener('wheel', stopScroll, { passive: false });
+  document.addEventListener('keydown', function (e) { if (locked && [' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'End', 'Home'].indexOf(e.key) > -1) e.preventDefault(); });
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  window.scrollTo(0, 0);
+  function unlock() { locked = false; document.documentElement.classList.remove('is-locked'); document.body.classList.remove('is-locked'); }
+
   function finishIntro() {
     hero.classList.add('is-knocking', 'is-opening', 'is-through', 'is-opened');
-    roomEl.hidden = true; bar.classList.add('on'); petals.classList.add('on');
-    document.body.classList.remove('is-locked');
+    roomEl.hidden = true; bar.classList.add('on'); petals.classList.add('on'); unlock();
   }
   function beginOpen(ev) {
     if (began) return; began = true;
     startAudio(); state.music = !!ctx; paintMusic();
     var sky = $('#vid-sky');   // in case autoplay was blocked before the first tap
-    if (sky && sky.paused && !reduceMotion && !saveData) { var pr = sky.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    if (sky && sky.paused && !reduceMotion && !saveData) { sky.muted = true; var pr = sky.play(); if (pr && pr.catch) pr.catch(function () {}); }
     if (reduceMotion) { finishIntro(); return; }
     var box = openingEl.getBoundingClientRect(), cx = ev && ev.clientX ? ev.clientX : box.left + box.width / 2, cy = ev && ev.clientY ? ev.clientY : box.top + box.height / 2;
     var x = Math.min(Math.max(cx - box.left, 20), box.width - 20), y = Math.min(Math.max(cy - box.top, 20), box.height - 20);
     hero.classList.add('is-knocking');
-    knock(0, x, y); knock(330, x + 6, y + 4);                       // knock, knock
-    setTimeout(function () { hero.classList.add('is-opening'); whooshSound(); vibrate([30, 40, 70]); }, 900);  // shutters swing open
-    setTimeout(function () { hero.classList.add('is-through'); }, 1800);                                       // camera passes through the window
-    setTimeout(function () { hero.classList.add('is-opened'); bar.classList.add('on'); petals.classList.add('on'); }, 2500); // title, couple, petals
-    setTimeout(function () { document.body.classList.remove('is-locked'); }, 3200);
-    setTimeout(function () { roomEl.hidden = true; }, 4300);
+    knock(0, x, y); knock(380, x + 5, y + 4);                      // knock ... knock
+    setTimeout(function () {                                         // the latch gives, the shutters swing open and light comes in
+      openingEl.classList.remove('knock'); hero.classList.add('is-opening'); whooshSound(); vibrate([30, 40, 70]);
+    }, 1150);
+    setTimeout(function () { hero.classList.add('is-through'); }, 2650);                                    // camera moves through the window
+    setTimeout(function () { hero.classList.add('is-opened'); bar.classList.add('on'); petals.classList.add('on'); }, 3500); // names are written, the couple arrive
+    setTimeout(unlock, 3800);
+    setTimeout(function () { roomEl.hidden = true; }, 5800);
   }
   openBtn.addEventListener('click', beginOpen);
 
   // ---------------------------------------------------------------- falling petals + butterflies (decorative)
   (function dressUpPetals() {
     var html = '', i;
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < 12; i++) {
       var left = Math.round(rnd() * 96), big = i % 3 === 0, size = big ? 14 + Math.round(rnd() * 8) : 9 + Math.round(rnd() * 4);
       var dur = (13 + rnd() * 11).toFixed(1), del = (-rnd() * 24).toFixed(1), sw = (2.6 + rnd() * 3.6).toFixed(1), op = rnd() < .5 ? 1 : .85;
       var inner = big
@@ -212,6 +211,7 @@
   (function videos() {
     var vids = $$('video');
     if (reduceMotion || saveData) { vids.forEach(function (v) { v.pause(); v.removeAttribute('autoplay'); }); return; }
+    vids.forEach(function (v) { v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', ''); });
     function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
     var vio = new IntersectionObserver(function (ents) {
