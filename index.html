@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jemputan Walimatul Urus · Insyirah &amp; Afif</title>
+<meta name="description" content="Dengan segala hormatnya kami menjemput anda ke majlis perkahwinan Insyirah &amp; Afif, Sabtu 10 April 2027, Tanah Merah, Kelantan.">
+<meta property="og:title" content="Walimatul Urus · Insyirah &amp; Afif">
+<meta property="og:description" content="Sabtu, 10 April 2027 · Tanah Merah, Kelantan">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/sky-poster.jpg">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235C8E6A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Amiri&family=Nunito+Sans:wght@400;600;700&family=Marcellus&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+<!-- Shared SVG filters (watercolour look) and reusable floral shapes -->
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" result="d"/><feGaussianBlur in="d" stdDeviation=".7" result="b"/><feComposite in="b" in2="d" operator="over"/></filter>
+    <filter id="wc2" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" result="d"/><feGaussianBlur in="d" stdDeviation="1.6"/></filter>
+    <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+
+    <!-- five-petal blossom -->
+    <g id="blossom">
+      <ellipse cx="0" cy="-5.4" rx="3.4" ry="5.6" fill="#fff" stroke="#C9D3C4" stroke-width=".6"/>
+      <ellipse cx="0" cy="-5.4" rx="3.4" ry="5.6" transform="rotate(72)" fill="#fff" stroke="#C9D3C4" stroke-width=".6"/>
+      <ellipse cx="0" cy="-5.4" rx="3.4" ry="5.6" transform="rotate(144)" fill="#fff" stroke="#C9D3C4" stroke-width=".6"/>
+      <ellipse cx="0" cy="-5.4" rx="3.4" ry="5.6" transform="rotate(216)" fill="#fff" stroke="#C9D3C4" stroke-width=".6"/>
+      <ellipse cx="0" cy="-5.4" rx="3.4" ry="5.6" transform="rotate(288)" fill="#fff" stroke="#C9D3C4" stroke-width=".6"/>
+      <circle r="2" fill="#E8D28E"/>
+    </g>
+    <!-- leafy branch -->
+    <g id="leaves">
+      <g filter="url(#wc)">
+        <path d="M0 0 C25 -10 45 -20 72 -34" stroke="#6E8F68" stroke-width="1.4" fill="none" opacity=".8"/>
+        <ellipse cx="-6" cy="-5" rx="11" ry="4.6" transform="rotate(30 -6 -5)" fill="#9BBF95" opacity=".75"/>
+        <ellipse cx="17.7" cy="-3.8" rx="11" ry="4.6" transform="rotate(-33 17.7 -3.8)" fill="#8DB58E" opacity=".75"/>
+        <ellipse cx="17.3" cy="-21.7" rx="11" ry="4.6" transform="rotate(23 17.3 -21.7)" fill="#7AA982" opacity=".75"/>
+        <ellipse cx="41" cy="-18" rx="11" ry="4.6" transform="rotate(-40 41 -18)" fill="#A9C8A0" opacity=".75"/>
+        <ellipse cx="40.7" cy="-32.3" rx="11" ry="4.6" transform="rotate(17 40.7 -32.3)" fill="#7AA982" opacity=".75"/>
+        <ellipse cx="64.3" cy="-24.8" rx="11" ry="4.6" transform="rotate(-47 64.3 -24.8)" fill="#9BBF95" opacity=".75"/>
+        <ellipse cx="64" cy="-36.1" rx="11" ry="4.6" transform="rotate(10 64 -36.1)" fill="#9BBF95" opacity=".75"/>
+      </g>
+    </g>
+    <g id="sprig">
+      <use href="#leaves"/>
+      <use href="#blossom" transform="translate(74 -36)"/>
+      <use href="#blossom" transform="translate(40 -24) scale(.8)"/>
+      <use href="#blossom" transform="translate(58 -12) scale(.7)"/>
+    </g>
+    <!-- corner floral -->
+    <g id="corner">
+      <use href="#sprig" transform="translate(6 120) rotate(-20) scale(1.2)"/>
+      <use href="#leaves" transform="translate(10 118) rotate(-60) scale(.9)"/>
+      <circle cx="30" cy="110" r="34" fill="#EBC9C3" opacity=".18" filter="url(#bleed)"/>
+    </g>
+    <!-- arch of two sprigs -->
+    <g id="arch">
+      <use href="#sprig" transform="translate(118 80) rotate(-150)"/>
+      <use href="#sprig" transform="translate(122 80) rotate(-30)"/>
+    </g>
+    <!-- brush underline -->
+    <g id="brushline">
+      <g filter="url(#wc)">
+        <path class="st" pathLength="1" d="M8 12 C50 4 120 4 162 12" stroke="#A9C8A0" stroke-width="2.6" fill="none" opacity=".85"/>
+        <ellipse class="lf" cx="72" cy="8" rx="8" ry="3.2" transform="rotate(-20 72 8)" fill="#8DB58E" opacity=".8"/>
+        <ellipse class="lf" cx="98" cy="8" rx="8" ry="3.2" transform="rotate(20 98 8)" fill="#8DB58E" opacity=".8"/>
+      </g>
+      <g class="lf" transform="translate(85 11) scale(.7)"><use href="#blossom"/></g>
+    </g>
+    <!-- sparkle -->
+    <path id="sparkle" d="M10 0 C10.8 7 13 9.2 20 10 C13 10.8 10.8 13 10 20 C9.2 13 7 10.8 0 10 C7 9.2 9.2 7 10 0 Z"/>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22 C12 22 4.5 14 4.5 9 a7.5 7.5 0 0 1 15 0 C19.5 14 12 22 12 22 Z"/><circle cx="12" cy="9" r="2.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15 14"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10 H20.5 M8 3 V7 M16 3 V7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.5 V6 a2 2 0 0 1 2 -2 H18 a2 2 0 0 1 2 2 V14 a2 2 0 0 1 -2 2 H8 Z"/><path d="M8 9 H16 M8 12 H13"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5 H9 L10.5 8 L8 9.5 a11 11 0 0 0 6.5 6.5 L16 13.5 L20.5 15 V19 a1.5 1.5 0 0 1 -1.5 1.5 A16 16 0 0 1 3.5 5 A1.5 1.5 0 0 1 5 3.5 Z"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><path d="M4 20 V6 a2 2 0 0 1 2 -2 H18 a2 2 0 0 1 2 2 V20 M12 4 V20 M4 20 H20"/></symbol>
+  </defs>
+</svg>
+
+<div id="kad" class="lang-ms">
+<main class="card">
+
+  <!-- ============================================================ HERO + WINDOW INTRO -->
+  <section id="utama" class="hero" aria-label="Jemputan Walimatul Urus">
+
+    <!-- everything the window looks out onto; scales back gently as the camera "passes through" -->
+    <div class="stage" aria-hidden="true">
+      <video class="bg-video" id="vid-sky" muted loop playsinline preload="auto" poster="assets/img/sky-poster.jpg" disablepictureinpicture>
+        <source src="assets/video/sky-loop.webm" type="video/webm">
+        <source src="assets/video/sky-loop.mp4" type="video/mp4">
+      </video>
+
+      <!-- static watercolour scenery (rasterised once, never repainted) -->
+      <svg class="layer scene-static" viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice">
+        <g filter="url(#wc2)"><path d="M-40 480 Q40 390 110 420 Q170 340 250 380 Q320 300 400 370 Q460 330 520 390 L520 560 L-40 560 Z" fill="#B9C9D6" opacity=".75"/></g>
+        <g filter="url(#wc2)"><path d="M-40 520 Q60 450 150 476 Q230 420 320 462 Q400 430 520 470 L520 600 L-40 600 Z" fill="#A3BCC4" opacity=".6"/></g>
+        <rect y="470" width="480" height="70" fill="#fff" opacity=".35" filter="url(#bleed)"/>
+        <g filter="url(#wc2)"><path d="M-40 560 Q80 520 200 540 Q320 505 520 545 L520 640 L-40 640 Z" fill="#A9C8A0" opacity=".85"/></g>
+        <g filter="url(#wc)">
+          <ellipse cx="20" cy="566" rx="30" ry="21" fill="#7FAE7E" opacity=".8"/><ellipse cx="70" cy="556" rx="24" ry="17" fill="#8DB58E" opacity=".8"/>
+          <ellipse cx="150" cy="568" rx="22" ry="15" fill="#6E9F72" opacity=".8"/><ellipse cx="250" cy="560" rx="26" ry="18" fill="#8DB58E" opacity=".8"/>
+          <ellipse cx="330" cy="566" rx="20" ry="14" fill="#7FAE7E" opacity=".8"/><ellipse cx="420" cy="556" rx="28" ry="20" fill="#6E9F72" opacity=".8"/>
+          <ellipse cx="470" cy="566" rx="22" ry="15" fill="#8DB58E" opacity=".8"/>
+        </g>
+        <g filter="url(#ink)" stroke="#5B5146" stroke-width="1" fill="none" opacity=".8"><path d="M300 600 Q304 560 296 520"/><path d="M80 606 Q76 566 84 530"/></g>
+        <!-- little house -->
+        <g transform="translate(360 590)">
+          <g filter="url(#wc)"><rect x="-40" y="-34" width="80" height="30" fill="#fff"/><path d="M-50 -32 L0 -62 L50 -32 Z" fill="#5C8E6A" opacity=".9"/><rect x="-30" y="-26" width="12" height="13" fill="#A9C8A0" opacity=".8"/><rect x="18" y="-26" width="12" height="13" fill="#A9C8A0" opacity=".8"/></g>
+          <g filter="url(#ink)" stroke="#5B5146" stroke-width=".9" fill="none" opacity=".75"><path d="M-40 -34 H40 V-4 H-40 Z"/><path d="M-50 -32 L0 -62 L50 -32"/><path d="M-34 -4 V12 M-12 -4 V12 M12 -4 V12 M34 -4 V12"/><path d="M42 -4 L52 12 M46 -4 L56 12"/></g>
+        </g>
+        <g filter="url(#wc2)"><path d="M-40 620 Q120 590 240 606 Q360 590 520 612 L520 900 L-40 900 Z" fill="#C9DDA0" opacity=".9"/><path d="M-40 680 Q140 650 260 668 Q380 652 520 676 L520 900 L-40 900 Z" fill="#B5D193" opacity=".8"/></g>
+        <g id="grass" stroke="#7FA86F" stroke-width="1.2" fill="none" opacity=".55"></g>
+        <g filter="url(#wc2)"><path d="M120 900 C150 800 200 720 250 660 C280 630 320 612 360 604" stroke="#F1E6CC" stroke-width="22" fill="none" opacity=".95"/></g>
+        <g filter="url(#wc)"><path d="M-40 820 Q120 800 240 812 Q360 800 520 818 L520 900 L-40 900 Z" fill="#8DB58E" opacity=".8"/></g>
+        <g id="meadow" opacity=".95"></g>
+      </svg>
+
+      <!-- the moving bits: birds, swaying ferns, the couple on the bicycle -->
+      <svg class="layer scene-live" viewBox="0 0 480 860" preserveAspectRatio="xMidYMid slice">
+        <g class="fly">
+          <g transform="translate(110 250)"><path class="flap" style="animation-delay:-.1s" d="M-9 0 Q-4.5 -5.4 0 0 Q4.5 -5.4 9 0" stroke="#5B5146" stroke-width="1.6" fill="none"/></g>
+          <g transform="translate(134 236)"><path class="flap" style="animation-delay:-.3s" d="M-7 0 Q-3.5 -4.2 0 0 Q3.5 -4.2 7 0" stroke="#5B5146" stroke-width="1.6" fill="none"/></g>
+          <g transform="translate(152 256)"><path class="flap" style="animation-delay:-.5s" d="M-6 0 Q-3 -3.6 0 0 Q3 -3.6 6 0" stroke="#5B5146" stroke-width="1.6" fill="none"/></g>
+          <g transform="translate(360 190)"><path class="flap" style="animation-delay:-.4s" d="M-8 0 Q-4 -4.8 0 0 Q4 -4.8 8 0" stroke="#5B5146" stroke-width="1.6" fill="none"/></g>
+          <g transform="translate(382 204)"><path class="flap" style="animation-delay:-.2s" d="M-6 0 Q-3 -3.6 0 0 Q3 -3.6 6 0" stroke="#5B5146" stroke-width="1.6" fill="none"/></g>
+        </g>
+        <g class="sway" style="transform-origin:296px 520px"><path d="M296 520 q-24 -6 -38 8 M296 520 q-18 -20 -34 -18 M296 520 q4 -24 20 -28 M296 520 q26 -10 38 6 M296 520 q20 4 30 20" stroke="#6E9F72" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/></g>
+        <g class="sway" style="transform-origin:84px 530px;animation-delay:-1.4s"><path d="M84 530 q-24 -6 -38 8 M84 530 q-18 -20 -34 -18 M84 530 q4 -24 20 -28 M84 530 q26 -10 38 6 M84 530 q20 4 30 20" stroke="#7FAE7E" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/></g>
+
+        <!-- bride & groom ride in along the path once the window opens -->
+        <g class="walk"><g transform="translate(0 -6) scale(.78) translate(70 210)">
+          <ellipse cx="268" cy="557" rx="30" ry="4" fill="#1F3B2C" opacity=".12"/><ellipse cx="350" cy="557" rx="52" ry="4" fill="#1F3B2C" opacity=".12"/><ellipse cx="406" cy="557" rx="18" ry="4" fill="#1F3B2C" opacity=".12"/>
+          <g class="bob">
+            <path d="M256 440 Q234 472 236 524 Q246 500 254 470 Z" fill="#fff" opacity=".85" stroke="#5B6E5A" stroke-width="1"/>
+            <path d="M258 468 L278 468 L292 555 L244 555 Z" fill="#fff" stroke="#5B6E5A" stroke-width="1.3"/>
+            <path d="M268 424 C257 424 254 436 256 446 L252 462 Q268 470 284 462 L280 446 C282 436 279 424 268 424 Z" fill="#fff" stroke="#5B6E5A" stroke-width="1.3"/>
+            <circle cx="268" cy="438" r="7.5" fill="#E9C6A4"/>
+            <path d="M276 480 Q284 488 286 498" stroke="#5B6E5A" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M276 480 Q284 488 286 498" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="287" cy="503" r="7" fill="#fff" stroke="#5B6E5A" stroke-width="1.4"/><circle cx="287" cy="503" r="2.4" fill="#8DC29E"/><path d="M287 510 L285 524" stroke="#5B6E5A" stroke-width="2"/>
+          </g>
+          <g fill="none" stroke="#4A5E4C" stroke-width="3" stroke-linecap="round">
+            <circle cx="315" cy="535" r="20"/><circle cx="385" cy="535" r="20"/>
+            <path d="M315 535 L345 535 L338 506 Z"/><path d="M345 535 L372 506 L338 506"/><path d="M372 506 L385 535"/><path d="M372 506 L370 494 L382 492"/>
+            <path d="M330 503 H346" stroke-width="4.5"/>
+          </g>
+          <g class="spin"><path d="M315 517 V553 M297 535 H333 M302 522 L328 548 M328 522 L302 548" stroke="#4A5E4C" stroke-width="1.2"/></g>
+          <g class="spin"><path d="M385 517 V553 M367 535 H403 M372 522 L398 548 M398 522 L372 548" stroke="#4A5E4C" stroke-width="1.2"/></g>
+          <rect x="374" y="492" width="22" height="14" rx="2" fill="#fff" stroke="#4A5E4C" stroke-width="1.3"/>
+          <circle cx="380" cy="489" r="4" fill="#fff" stroke="#5B6E5A" stroke-width="1.2"/><circle cx="389" cy="487" r="4" fill="#fff" stroke="#5B6E5A" stroke-width="1.2"/><circle cx="385" cy="483" r="3" fill="#8DC29E"/>
+          <g class="bob" style="animation-delay:-.55s">
+            <path d="M398 505 L396 555 L404 555 L406 515 L408 555 L416 555 L414 505 Z" fill="#fff" stroke="#5B6E5A" stroke-width="1.3"/>
+            <path d="M396 458 Q406 452 416 458 L418 494 L394 494 Z" fill="#fff" stroke="#5B6E5A" stroke-width="1.3"/>
+            <path d="M394 490 L418 490 L420 513 L392 513 Z" fill="#5B6E5A"/>
+            <path d="M397 463 Q386 478 383 492" stroke="#5B6E5A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M397 463 Q386 478 383 492" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <circle cx="406" cy="444" r="8" fill="#E2B996"/>
+            <rect x="398" y="430" width="16" height="8" rx="1.5" fill="#1F3B2C"/>
+          </g>
+        </g></g>
+      </svg>
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+
+    <!-- title, revealed after the window opens -->
+    <div class="htitle">
+      <p class="t-eyebrow"><span class="ms">Walimatul Urus</span><span class="en">The Wedding of</span></p>
+      <div class="sparkles" aria-hidden="true">
+        <svg class="tw" style="left:18%;top:60px;animation-delay:-.2s;animation-duration:2.2s" width="12" height="12" viewBox="0 0 20 20"><use href="#sparkle" fill="#D9B861"/></svg>
+        <svg class="tw" style="left:78%;top:40px;animation-delay:-.9s;animation-duration:2.8s" width="10" height="10" viewBox="0 0 20 20"><use href="#sparkle" fill="#D9B861"/></svg>
+        <svg class="tw" style="left:84%;top:130px;animation-delay:-1.5s;animation-duration:2.4s" width="14" height="14" viewBox="0 0 20 20"><use href="#sparkle" fill="#D9B861"/></svg>
+        <svg class="tw" style="left:12%;top:170px;animation-delay:-.5s;animation-duration:3s" width="9" height="9" viewBox="0 0 20 20"><use href="#sparkle" fill="#D9B861"/></svg>
+        <svg class="tw" style="left:70%;top:210px;animation-delay:-1.2s;animation-duration:2.6s" width="11" height="11" viewBox="0 0 20 20"><use href="#sparkle" fill="#D9B861"/></svg>
+      </div>
+      <h1 class="t-names"><span class="foil">Insyirah<br><span class="amp">&amp;</span> Afif</span></h1>
+      <p class="t-date">10 · 04 · 2027</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E6E52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9 L12 15 L18 9"/></svg></div>
+
+    <!-- the room with the window; shutters, curtains and the camera push-through -->
+    <div class="room" id="room">
+      <div class="wall wall-t"></div><div class="wall wall-b"></div><div class="wall wall-l"></div><div class="wall wall-r"></div>
+      <div class="valance"></div>
+      <svg class="scallop" viewBox="0 0 336 44" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#2E6B4A" stroke-width="2">
+          <path d="M0 22 Q12 0 24 22 Q12 44 0 22 Z"/>
+          <path d="M28 22 Q40 0 52 22 Q40 44 28 22 Z"/><path d="M56 22 Q68 0 80 22 Q68 44 56 22 Z"/><path d="M84 22 Q96 0 108 22 Q96 44 84 22 Z"/>
+          <path d="M112 22 Q124 0 136 22 Q124 44 112 22 Z"/><path d="M140 22 Q152 0 164 22 Q152 44 140 22 Z"/><path d="M168 22 Q180 0 192 22 Q180 44 168 22 Z"/>
+          <path d="M196 22 Q208 0 220 22 Q208 44 196 22 Z"/><path d="M224 22 Q236 0 248 22 Q236 44 224 22 Z"/><path d="M252 22 Q264 0 276 22 Q264 44 252 22 Z"/>
+          <path d="M280 22 Q292 0 304 22 Q292 44 280 22 Z"/><path d="M308 22 Q320 0 332 22 Q320 44 308 22 Z"/>
+        </g>
+        <g fill="#2E6B4A"><circle cx="12" cy="22" r="3"/><circle cx="40" cy="22" r="3"/><circle cx="68" cy="22" r="3"/><circle cx="96" cy="22" r="3"/><circle cx="124" cy="22" r="3"/><circle cx="152" cy="22" r="3"/><circle cx="180" cy="22" r="3"/><circle cx="208" cy="22" r="3"/><circle cx="236" cy="22" r="3"/><circle cx="264" cy="22" r="3"/><circle cx="292" cy="22" r="3"/><circle cx="320" cy="22" r="3"/></g>
+      </svg>
+
+      <div class="frame"></div>
+
+      <div class="opening" id="opening">
+        <!-- warm light you glimpse through the louvres before the window opens -->
+        <div class="win-light"></div>
+        <div class="shut shut-l" id="shut-l">
+          <i class="rail"></i><i class="knob"></i><i class="hinge h1"></i><i class="hinge h2"></i>
+        </div>
+        <div class="shut shut-r" id="shut-r">
+          <i class="rail"></i><i class="knob"></i><i class="hinge h1"></i><i class="hinge h2"></i>
+        </div>
+        <div class="knock-rings" id="rings" aria-hidden="true"></div>
+      </div>
+
+      <div class="beam" aria-hidden="true"></div>
+      <div class="curtain curt-l"><div class="billow"></div></div>
+      <div class="curtain curt-r"><div class="billow b2"></div></div>
+
+      <div class="sill"></div>
+      <svg class="pot" width="64" height="68" viewBox="0 0 64 68" aria-hidden="true">
+        <path d="M18 48 H46 L42 66 H22 Z" fill="#B98A6A"/><path d="M16 46 H48 V50 H16 Z" fill="#A6775A"/>
+        <path d="M32 48 C30 36 22 30 14 24 M32 48 C34 34 42 26 50 20 M32 48 C32 36 30 22 34 10 M32 48 C26 40 18 40 10 38 M32 48 C38 42 48 42 56 40" stroke="#3F8A5F" stroke-width="1.6" fill="none"/>
+        <path d="M20 32 C16 30 14 26 16 24 C18 26 20 28 20 32 Z M44 26 C48 24 50 20 48 18 C46 20 44 22 44 26 Z M30 22 C27 20 26 16 28 14 C30 16 31 19 30 22 Z" fill="#3F8A5F"/>
+        <g class="bloom" style="transform-origin:14px 24px;transition-delay:.3s"><use href="#blossom" transform="translate(14 24) scale(.62)"/></g>
+        <g class="bloom" style="transform-origin:50px 20px;transition-delay:.55s"><use href="#blossom" transform="translate(50 20) scale(.62)"/></g>
+        <g class="bloom" style="transform-origin:34px 10px;transition-delay:.8s"><use href="#blossom" transform="translate(34 10) scale(.62)"/></g>
+        <g class="bloom" style="transform-origin:10px 38px;transition-delay:1s"><use href="#blossom" transform="translate(10 38) scale(.62)"/></g>
+        <g class="bloom" style="transform-origin:56px 40px;transition-delay:1.2s"><use href="#blossom" transform="translate(56 40) scale(.62)"/></g>
+      </svg>
+      <svg class="cup" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="steam s1" d="M14 12 q2 -3 0 -6" stroke="#8DC29E" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path class="steam s2" d="M20 12 q2 -3 0 -6" stroke="#8DC29E" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M6 18 H30 V28 a8 8 0 0 1 -8 8 H14 a8 8 0 0 1 -8 -8 Z" fill="#fff" stroke="#2E6B4A" stroke-width="1.6"/>
+        <path d="M30 21 h3 a4 4 0 0 1 0 8 h-3" fill="none" stroke="#2E6B4A" stroke-width="1.6"/>
+      </svg>
+      <div class="room-text">
+        <p class="rt-1"><span class="ms">Kehadapan</span><span class="en">Dear</span></p>
+        <p class="rt-2"><span data-guest></span></p>
+        <p class="rt-3"><span class="ms">JEMPUTAN WALIMATUL URUS</span><span class="en">WEDDING INVITATION</span></p>
+        <p class="rt-4">Insyirah &amp; Afif</p>
+      </div>
+    </div>
+
+    <div class="flood" aria-hidden="true"></div>
+
+    <button type="button" class="open-btn" id="open-btn" aria-label="Buka tingkap jemputan">
+      <span class="pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-window"/></svg><span class="ms">Ketuk untuk buka tingkap</span><span class="en">Tap to open the window</span></span>
+    </button>
+  </section>
+
+  <!-- ============================================================ GREETING -->
+  <section id="s1" class="sec">
+    <svg class="corner c-tl" aria-hidden="true" width="170" height="130" viewBox="0 0 170 130"><use href="#corner"/></svg>
+    <svg class="corner c-br" aria-hidden="true" width="170" height="130" viewBox="0 0 170 130"><use href="#corner"/></svg>
+    <div class="rv col">
+      <p class="ar" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="small"><span class="ms">Kehadapan</span><span class="en">Dear</span> <b><span data-guest></span></b></p>
+      <p class="salam">Assalamualaikum w.b.t.</p>
+      <p class="serif lead"><span class="ms">Dengan penuh kesyukuran ke hadrat Ilahi, kami</span><span class="en">With gratitude to the Almighty, we</span></p>
+      <p class="parents">Ismail bin Omar<br><span class="amp2">&amp;</span><br>Harmalena binti Zohar</p>
+      <p class="serif lead"><span class="ms">dengan segala hormatnya menjemput<br>Dato' · Datin · Tuan · Puan · Encik · Cik<br>seisi keluarga ke majlis perkahwinan<br>puteri kesayangan kami</span><span class="en">cordially invite you and your family<br>to the wedding of our beloved daughter</span></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ COUPLE -->
+  <section id="s2" class="sec sec-names">
+    <svg class="wash" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none"><ellipse cx="240" cy="150" rx="230" ry="130" fill="#DCEBDD" opacity=".55" filter="url(#wc2)"/></svg>
+    <div class="rv col">
+      <div class="namecard">
+        <svg class="arch-top" aria-hidden="true" width="240" height="90" viewBox="0 0 240 90"><use href="#arch"/></svg>
+        <span class="nm foilg">Iewani Insyirah</span>
+        <span class="nm-sub">binti Ismail</span>
+        <span class="together"><span class="ms">bersama pasangannya</span><span class="en">together with</span></span>
+        <span class="nm foilg">Mohd Nor Afif</span>
+        <span class="nm-sub">bin Razali</span>
+        <svg class="arch-bot" aria-hidden="true" width="200" height="70" viewBox="0 0 240 90"><g transform="scale(.8) translate(30 10)"><use href="#arch"/></g></svg>
+        <svg class="seal" aria-hidden="true" width="68" height="68" viewBox="0 0 68 68"><g filter="url(#wc)"><circle cx="34" cy="34" r="30" fill="#5C8E6A"/><circle cx="34" cy="34" r="24" fill="none" stroke="#7FAE7E" stroke-width="2"/></g><text x="34" y="42" text-anchor="middle" style="font-family:'Pinyon Script',cursive;font-size:24px;fill:#fff">I&amp;A</text></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ COUNTDOWN -->
+  <section id="s3" class="sec">
+    <svg class="wash" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none"><ellipse cx="240" cy="150" rx="230" ry="130" fill="#C9DEE6" opacity=".45" filter="url(#wc2)"/></svg>
+    <div class="rv col">
+      <p class="eyebrow"><span class="ms">menghitung hari</span><span class="en">counting the days</span></p>
+      <h2 class="h2"><span class="ms">Hari Bahagia</span><span class="en">Our Big Day</span></h2>
+      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
+      <p class="date-big"><span class="ms">Sabtu, 10 April 2027</span><span class="en">Saturday, 10 April 2027</span></p>
+      <p class="time-line"><svg width="18" height="18" viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span class="ms">11.00 pagi – 6.00 petang</span><span class="en">11.00 am – 6.00 pm</span></p>
+      <div id="cd-before" class="countdown" role="timer" aria-label="Kiraan detik ke hari majlis">
+        <div class="cd"><b id="cd-d">0</b><span><span class="ms">HARI</span><span class="en">DAYS</span></span></div>
+        <div class="cd"><b id="cd-h">00</b><span><span class="ms">JAM</span><span class="en">HOURS</span></span></div>
+        <div class="cd"><b id="cd-m">00</b><span><span class="ms">MINIT</span><span class="en">MINS</span></span></div>
+        <div class="cd tick"><b id="cd-s">00</b><span><span class="ms">SAAT</span><span class="en">SECS</span></span></div>
+      </div>
+      <p id="cd-today" class="pinyon" hidden><span class="ms">Hari ini hari bahagia kami!</span><span class="en">Today is our big day!</span></p>
+      <p id="cd-after" class="pinyon sm" hidden><span class="ms">Terima kasih atas kehadiran dan doa anda</span><span class="en">Thank you for celebrating with us</span></p>
+      <a class="btn btn-o" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Walimatul+Urus+Insyirah+%26+Afif&amp;dates=20270410T030000Z/20270410T100000Z&amp;location=Lot+7889+Taman+Teguh+Chat+Rimau+Tanah+Merah+Kelantan"><svg width="18" height="18" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-cal"/></svg><span class="ms">Simpan Tarikh</span><span class="en">Save the Date</span></a>
+    </div>
+  </section>
+
+  <!-- ============================================================ SCHEDULE -->
+  <section id="s4" class="sec">
+    <svg class="corner c-tr" aria-hidden="true" width="170" height="130" viewBox="0 0 170 130"><use href="#corner"/></svg>
+    <div class="rv col">
+      <p class="eyebrow"><span class="ms">perjalanan majlis</span><span class="en">the programme</span></p>
+      <h2 class="h2"><span class="ms">Aturcara</span><span class="en">Schedule</span></h2>
+      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
+      <div class="timeline">
+        <div class="tl"><span class="tl-t">11:00 PG</span><span class="tl-d"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#A9C8A0" filter="url(#wc)"/></svg><i class="tl-l"></i></span><span class="tl-b"><b><span class="ms">Ketibaan tetamu</span><span class="en">Guests arrive</span></b><em><span class="ms">Jamuan makan dibuka</span><span class="en">Lunch is served</span></em></span></div>
+        <div class="tl"><span class="tl-t">12:30 TGH</span><span class="tl-d"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#EBC9C3" filter="url(#wc)"/></svg><i class="tl-l"></i></span><span class="tl-b"><b><span class="ms">Ketibaan pengantin</span><span class="en">Arrival of the couple</span></b><em><span class="ms">Diiringi paluan kompang</span><span class="en">With kompang drums</span></em></span></div>
+        <div class="tl"><span class="tl-t">1:00 PTG</span><span class="tl-d"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#C9DEE6" filter="url(#wc)"/></svg><i class="tl-l"></i></span><span class="tl-b"><b><span class="ms">Majlis bersanding</span><span class="en">The bersanding</span></b><em><span class="ms">Upacara merenjis dan doa</span><span class="en">Blessings and prayers</span></em></span></div>
+        <div class="tl"><span class="tl-t">2:00 PTG</span><span class="tl-d"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#E8D28E" filter="url(#wc)"/></svg><i class="tl-l"></i></span><span class="tl-b"><b><span class="ms">Sesi bergambar</span><span class="en">Photo session</span></b><em><span class="ms">Bersama keluarga dan sahabat</span><span class="en">With family and friends</span></em></span></div>
+        <div class="tl last"><span class="tl-t">6:00 PTG</span><span class="tl-d"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#A9C8A0" filter="url(#wc)"/></svg></span><span class="tl-b"><b><span class="ms">Majlis bersurai</span><span class="en">Farewell</span></b><em><span class="ms">Terima kasih atas kehadiran</span><span class="en">Thank you for coming</span></em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ LOCATION (pre-wedding gallery removed) -->
+  <section id="s6" class="sec">
+    <svg class="corner c-bl" aria-hidden="true" width="170" height="130" viewBox="0 0 170 130"><use href="#corner"/></svg>
+    <div class="rv col">
+      <p class="eyebrow"><span class="ms">di sini kami menanti</span><span class="en">we await you here</span></p>
+      <h2 class="h2"><span class="ms">Lokasi Majlis</span><span class="en">Location</span></h2>
+      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
+      <div class="mapbox">
+        <svg aria-hidden="true" width="100%" height="220" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" style="display:block">
+          <rect width="400" height="220" fill="#F6F1E4"/>
+          <g filter="url(#wc2)"><path d="M-20 120 Q80 80 180 100 Q280 70 420 100 V240 H-20 Z" fill="#A9C8A0" opacity=".7"/><path d="M-20 160 Q120 140 220 152 Q320 140 420 158 V240 H-20 Z" fill="#C9DDA0" opacity=".85"/><ellipse cx="80" cy="60" rx="60" ry="24" fill="#C9DEE6" opacity=".6"/></g>
+          <path class="route" d="M30 200 C90 190 120 150 180 150 S270 130 300 92" stroke="#B48A4A" stroke-width="2.2" fill="none" stroke-dasharray="3 7" stroke-linecap="round" filter="url(#ink)"/>
+          <g transform="translate(300 92)" filter="url(#wc)"><rect x="-26" y="-22" width="52" height="20" fill="#fff"/><path d="M-32 -20 L0 -40 L32 -20 Z" fill="#5C8E6A"/></g>
+          <circle class="ping" cx="300" cy="94" r="8" fill="none" stroke="#C86A6A" stroke-width="2"/>
+          <g class="bounce5"><path d="M300 52 C300 52 288 38 288 28 a12 12 0 0 1 24 0 C312 38 300 52 300 52 Z" fill="#C86A6A" opacity=".9" filter="url(#wc)"/><circle cx="300" cy="28" r="4.5" fill="#fff"/></g>
+        </svg>
+      </div>
+      <p class="loc-title"><span class="ms">Kediaman Pengantin Perempuan</span><span class="en">The Bride's Residence</span></p>
+      <p class="addr">Lot 7889, Taman Teguh, Chat Rimau,<br>Tanah Merah, Kelantan</p>
+      <div class="btn-row">
+        <a class="btn btn-g" href="https://waze.com/ul?q=Taman%20Teguh%20Chat%20Rimau%20Tanah%20Merah%20Kelantan"><svg width="20" height="20" viewBox="0 0 24 24" class="ico w" aria-hidden="true"><use href="#i-pin"/></svg>Waze</a>
+        <a class="btn btn-o" href="https://www.google.com/maps/search/?api=1&amp;query=Lot+7889+Taman+Teguh+Chat+Rimau+Tanah+Merah+Kelantan"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ DOA -->
+  <section id="s7" class="sec">
+    <svg class="wash" aria-hidden="true" viewBox="0 0 480 300" preserveAspectRatio="none"><ellipse cx="240" cy="150" rx="230" ry="130" fill="#EBC9C3" opacity=".35" filter="url(#wc2)"/></svg>
+    <div class="rv col">
+      <p class="eyebrow"><span class="ms">doa untuk pengantin</span><span class="en">a prayer for the couple</span></p>
+      <h2 class="h2"><span class="ms">Doa Restu</span><span class="en">Blessings</span></h2>
+      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
+      <p class="ar ar-doa" lang="ar" dir="rtl">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="quote"><span class="ms">"Semoga Allah memberkati kamu berdua, melimpahkan keberkatan ke atas kamu berdua dan menghimpunkan kamu berdua dalam kebaikan."</span><span class="en">"May Allah bless you both, shower His blessings upon you, and unite you in goodness."</span></p>
+      <p class="cite">— <span class="ms">Hadis riwayat Abu Daud dan Tirmizi</span><span class="en">Narrated by Abu Dawud and Tirmidhi</span></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ GUESTBOOK -->
+  <section id="s8" class="sec sec-alt">
+    <div class="rv col">
+      <p class="eyebrow"><span class="ms">titipkan kata-kata</span><span class="en">leave a message</span></p>
+      <h2 class="h2"><span class="ms">Ucapan Tetamu</span><span class="en">Guestbook</span></h2>
+      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
+      <div class="formcard">
+        <label><span class="ms">Nama</span><span class="en">Name</span><input id="f-name" type="text" placeholder="Nama anda" autocomplete="name"></label>
+        <label><span class="ms">Ucapan</span><span class="en">Message</span><textarea id="f-msg" rows="3" placeholder="Tulis doa dan ucapan untuk pengantin"></textarea></label>
+        <button type="button" class="btn btn-g" id="f-send"><svg width="20" height="20" viewBox="0 0 24 24" class="ico w" aria-hidden="true"><use href="#i-chat"/></svg><span class="ms">Hantar Ucapan</span><span class="en">Send Message</span></button>
+      </div>
+      <div class="wishes" id="wishes"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CONTACT -->
+  <section id="s9" class="sec">
+    <div class="rv col">
+      <p class="eyebrow"><span class="ms">untuk sebarang pertanyaan</span><span class="en">for any enquiries</span></p>
+      <h2 class="h2"><span class="ms">Hubungi Kami</span><span class="en">Contact Us</span></h2>
+      <svg class="brush" aria-hidden="true" width="190" height="26" viewBox="0 0 170 22"><use href="#brushline"/></svg>
+      <div class="contacts">
+        <div class="ccard"><b>Ismail bin Omar</b><span><span class="ms">Bapa pengantin</span><span class="en">Bride's father</span></span>
+          <div class="cbtns"><a class="round fill" href="https://wa.me/" aria-label="WhatsApp Bapa pengantin"><svg width="20" height="20" viewBox="0 0 24 24" class="ico w"><use href="#i-chat"/></svg></a><a class="round line" href="tel:" aria-label="Telefon Bapa pengantin"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g"><use href="#i-phone"/></svg></a></div></div>
+        <div class="ccard"><b>Harmalena binti Zohar</b><span><span class="ms">Ibu pengantin</span><span class="en">Bride's mother</span></span>
+          <div class="cbtns"><a class="round fill" href="https://wa.me/" aria-label="WhatsApp Ibu pengantin"><svg width="20" height="20" viewBox="0 0 24 24" class="ico w"><use href="#i-chat"/></svg></a><a class="round line" href="tel:" aria-label="Telefon Ibu pengantin"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g"><use href="#i-phone"/></svg></a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CLOSING (looping lantern video) -->
+  <section id="s10" class="sec sec-end">
+    <video class="bg-video end-video" id="vid-lantern" muted loop playsinline preload="metadata" poster="assets/img/lantern-poster.jpg" aria-hidden="true" disablepictureinpicture>
+      <source src="assets/video/lantern-loop.webm" type="video/webm">
+      <source src="assets/video/lantern-loop.mp4" type="video/mp4">
+    </video>
+    <div class="end-shade" aria-hidden="true"></div>
+    <div class="rv col end-col">
+      <p class="serif end-1"><span class="ms">Kehadiran dan doa restu anda<br>amat kami hargai</span><span class="en">Your presence and prayers<br>mean the world to us</span></p>
+      <p class="pinyon end-2 foilg-warm"><span class="ms">Terima kasih</span><span class="en">Thank you</span></p>
+      <p class="end-3">INSYIRAH &amp; AFIF</p>
+      <p class="end-4"><span class="ms">Kad digital oleh</span><span class="en">Digital card by</span> [NAMA PERNIAGAAN ANDA]</p>
+    </div>
+  </section>
+</main>
+
+<!-- floating petals + butterflies (filled by script) -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<!-- language and text-size controls -->
+<div class="ui">
+  <button type="button" class="chip" id="b-lang" aria-label="Switch to English"><span id="lang-label">EN</span></button>
+  <button type="button" class="chip chip-a" id="b-big" aria-label="Besarkan tulisan" aria-pressed="false">A<small>A</small></button>
+</div>
+
+<!-- bottom navigation -->
+<nav class="bar" id="bar" aria-label="Menu kad">
+  <a href="#s4"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-clock"/></svg><span class="ms">Aturcara</span><span class="en">Schedule</span></a>
+  <a href="#s6"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-pin"/></svg><span class="ms">Lokasi</span><span class="en">Location</span></a>
+  <a href="#s8"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-chat"/></svg><span class="ms">Ucapan</span><span class="en">Wishes</span></a>
+  <a href="#s9"><svg width="20" height="20" viewBox="0 0 24 24" class="ico g" aria-hidden="true"><use href="#i-phone"/></svg><span class="ms">Hubungi</span><span class="en">Contact</span></a>
+  <button type="button" class="disc" id="b-music" aria-label="Mainkan muzik"><span id="disc-spin"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1A1A1A"/><circle cx="20" cy="20" r="15" fill="none" stroke="#3A3A3A" stroke-width=".8"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#3A3A3A" stroke-width=".8"/><circle cx="20" cy="20" r="7" fill="#A9C8A0"/><circle cx="20" cy="20" r="1.6" fill="#fff"/></svg></span></button>
+</nav>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
