@@ -65,40 +65,48 @@
   }
   tickCountdown(); setInterval(tickCountdown, 1000);
 
-  // ---------------------------------------------------------------- ambient sound (synthesised, no audio files)
-  var ctx, master, birdT, songT;
-  function startAudio() {
+  // ---------------------------------------------------------------- sound: background song + synthesised knock/whoosh effects
+  var ctx;
+  function startAudio() {   // WebAudio context for the knock / whoosh effects (needs a user gesture)
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-      ctx = new AC(); if (ctx.state === 'suspended') { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); }
-      master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
-      var buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), ch = buf.getChannelData(0);
-      for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
-      var noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true;
-      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 0.6;
-      var wg = ctx.createGain(); wg.gain.value = 0.035; noise.connect(bp); bp.connect(wg); wg.connect(master); noise.start();
-      var lfo = ctx.createOscillator(); lfo.frequency.value = 0.12; var lg = ctx.createGain(); lg.gain.value = 0.02; lfo.connect(lg); lg.connect(wg.gain); lfo.start();
-      var chirp = function () {
-        var n = 2 + Math.floor(Math.random() * 3), t0 = ctx.currentTime, base = 2600 + Math.random() * 1400;
-        for (var k = 0; k < n; k++) {
-          var o = ctx.createOscillator(), g = ctx.createGain(), t = t0 + k * 0.16;
-          o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + 0.06); o.frequency.exponentialRampToValueAtTime(base * 0.95, t + 0.12);
-          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.04, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
-          o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.15);
-        }
-      };
-      birdT = setInterval(function () { if (Math.random() < 0.7) chirp(); }, 2200);
-      var song = ctx.createGain(); song.gain.value = 0.0001; var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; song.connect(lp); lp.connect(master);
-      song.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + 6);
-      var notes = [[392, 494, 587], [330, 440, 523], [349, 440, 523], [294, 392, 494]], step = 0;
-      songT = setInterval(function () {
-        var chord = notes[Math.floor(step / 4) % notes.length], f = chord[step % 3] * (step % 4 === 3 ? 2 : 1), t = ctx.currentTime;
-        var o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
-        o.connect(g); g.connect(song); o.start(t); o.stop(t + 1.5); step++;
-      }, 460);
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); }
     } catch (e) {}
+  }
+  // Background song (assets/audio/satu-shaf.mp3). Browsers block sound until the visitor interacts, so we try to
+  // play straight away and, if blocked, start on the very first tap/click/key (the tap-to-open window is the usual one).
+  var bgm = $('#bgm'), musicWanted = true;   // musicWanted: false once the visitor switches the music off
+  var GESTURES = ['pointerdown', 'touchend', 'click', 'keydown'];
+  function playMusic() {
+    if (!bgm || !musicWanted) return;
+    var pr; try { pr = bgm.play(); } catch (e) {}
+    if (pr && pr.then) pr.then(function () { state.music = true; paintMusic(); unarm(); }, function () { state.music = false; paintMusic(); });
+  }
+  function onGesture(e) { if (e && e.target && e.target.closest && e.target.closest('#b-music')) return; playMusic(); }
+  function arm() { GESTURES.forEach(function (t) { document.addEventListener(t, onGesture, true); }); }
+  function unarm() { GESTURES.forEach(function (t) { document.removeEventListener(t, onGesture, true); }); }
+  function setMusic(on) {
+    musicWanted = on;
+    if (!bgm) return;
+    if (on) { arm(); playMusic(); } else { bgm.pause(); state.music = false; paintMusic(); }
+  }
+  function paintMusic() {
+    var en = state.lang === 'en';
+    $('#b-music').setAttribute('aria-label', state.music ? (en ? 'Stop music' : 'Hentikan muzik') : (en ? 'Play music' : 'Mainkan muzik'));
+    $('#disc-spin').classList.toggle('spin', state.music);
+  }
+  $('#b-music').addEventListener('click', function () { setMusic(!(musicWanted && !bgm.paused)); });
+  if (bgm) {
+    bgm.volume = 0.7;
+    bgm.addEventListener('play', function () { state.music = true; paintMusic(); });
+    bgm.addEventListener('pause', function () { if (!document.hidden) { state.music = false; paintMusic(); if (musicWanted) arm(); } });
+    // pause while the tab / app is in the background, resume when the guest comes back
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!bgm.paused) bgm.pause(); } else if (musicWanted) { arm(); playMusic(); }
+    });
+    window.addEventListener('pageshow', function () { if (musicWanted) { arm(); playMusic(); } });
+    arm(); playMusic();   // try to autoplay right now; falls back to the first tap
   }
   // two soft wooden knocks on the shutters + a gentle whoosh as they swing open
   function knockSound() {
@@ -125,21 +133,6 @@
       ns.connect(f); f.connect(g); g.connect(ctx.destination); ns.start(t); ns.stop(t + len);
     } catch (e) {}
   }
-  document.addEventListener('visibilitychange', function () {
-    if (!ctx) return;
-    try { if (document.hidden) ctx.suspend(); else if (state.music) ctx.resume(); } catch (e) {}
-  });
-  function setMusic(on) { try { if (ctx) { if (on) ctx.resume(); else ctx.suspend(); } } catch (e) {} state.music = on; paintMusic(); }
-  function paintMusic() {
-    var en = state.lang === 'en';
-    $('#b-music').setAttribute('aria-label', state.music ? (en ? 'Stop music' : 'Hentikan muzik') : (en ? 'Play music' : 'Mainkan muzik'));
-    $('#disc-spin').classList.toggle('spin', state.music);
-  }
-  $('#b-music').addEventListener('click', function () {
-    if (!ctx) { startAudio(); state.music = true; paintMusic(); return; }
-    setMusic(!state.music);
-  });
-
   // ---------------------------------------------------------------- the window: knock, knock... then it opens
   var openingEl = $('#opening'), roomEl = $('#room'), ringsEl = $('#rings'), openBtn = $('#open-btn'), began = false;
   function vibrate(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
@@ -172,7 +165,7 @@
   }
   function beginOpen(ev) {
     if (began) return; began = true;
-    startAudio(); state.music = !!ctx; paintMusic();
+    startAudio(); playMusic();
     var sky = $('#vid-sky');   // in case autoplay was blocked before the first tap
     if (sky && sky.paused && !reduceMotion && !saveData) { sky.muted = true; var pr = sky.play(); if (pr && pr.catch) pr.catch(function () {}); }
     if (reduceMotion) { finishIntro(); return; }

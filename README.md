@@ -23,7 +23,8 @@ https://yutfi.github.io/Jemput-Datang/?to=Pak%20Long%20Sekeluarga
 - **Ketuk-ketuk buka tingkap intro**: tap to knock (soft wood-knock sound and a short vibration on Android), wooden shutters swing open with a little give and rebound, the curtains (hung in front of the frame) sway in the draught, a warm light blooms and the view moves through the window.
 - **Moving backgrounds**: a slow-drifting cloud sky behind the scene and a dusk sky with fireflies behind the closing "Terima kasih". Both are short seamless loops, muted and inline, and only play while on screen.
 - **Hand-written names**: "Insyirah & Afif" is revealed like a pen stroke, then the date.
-- Greeting, couple, live countdown to 10 April 2027, aturcara (schedule), location with Waze and Google Maps buttons, doa, contacts, bottom menu, music button.
+- Greeting, couple, live countdown to 10 April 2027, aturcara (schedule), location with Waze and Google Maps buttons, doa, WhatsApp and call buttons for the family, bottom menu.
+- **Background song** ("Satu Shaf Di Belakangku", `assets/audio/satu-shaf.mp3`) that loops after the first tap; the spinning disc turns it off and on.
 - **BM / EN** language toggle and a **larger text** toggle.
 - Falling blossom petals and butterflies once the card is open.
 - Digital card by Annur Daniela.
@@ -31,7 +32,7 @@ https://yutfi.github.io/Jemput-Datang/?to=Pak%20Long%20Sekeluarga
 ## Made for phones (iOS and Android)
 
 - Videos are `muted` + `playsinline` with MP4 (H.264) first for iPhone and WebM for Android, plus a poster image if autoplay is blocked.
-- Sound starts on the first tap, as iOS and Android require. On iPhone the side silent switch can mute it.
+- The background song and the knock sound start on the first tap, as iOS and Android require. On iPhone the side silent switch can mute the knock sound.
 - Full-height hero uses `svh`/`dvh` and respects the notch and home bar (`safe-area-inset`).
 - The page stays still during the intro without the iOS bounce, and scrolling unlocks once the window is open.
 - The watercolour scenery is pre-rendered to one small image, so mid-range phones don't run heavy SVG filters while animating.
@@ -59,6 +60,7 @@ The live link works once Pages is on for this repo: **Settings → Pages → Bui
 | Countdown target | `js/app.js` (search for `2027-04-10`) |
 | Colours, fonts, animation timing | `css/style.css` |
 | Background videos | `assets/video/` (`sky-loop`, `lantern-loop`, each `.mp4` + `.webm`) and posters in `assets/img/` |
+| Background song | `assets/audio/satu-shaf.mp3` (keep it under ~5 MB) |
 | Painted scenery behind the couple | `assets/img/scene.webp` (source: `tools/scene-source.html`) |
 
 To use your own footage, keep the same file names. Portrait (9:16), muted, 8 to 16 seconds and under ~1 MB keeps it quick on mobile data.
@@ -79,6 +81,7 @@ css/style.css              design, window intro, reveal animations
 js/app.js                  intro sequence, countdown, language, sound, video control
 assets/video/              looping background videos (.mp4 + .webm)
 assets/img/                posters and the pre-rendered scene
+assets/audio/              background song
 tools/make_videos.py       generator for the two videos
 tools/scene-source.html    source of the painted scene
 tools/prerender_scene.mjs  renders scene-source.html to assets/img/scene.webp
