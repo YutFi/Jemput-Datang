@@ -281,7 +281,7 @@
   // ---------------------------------------------------------------- a few quiet moments of petals / gold shimmer
   // Short bursts only (hero opening, the couple card, the thank-you, an RSVP "Hadir"). Elements animate transform/opacity
   // only, are capped at ~15, and are removed afterwards. Reduce Motion keeps them but with fewer, slower pieces.
-  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), fxBusy = 0;
+  var fxBusy = 0;
   function burst(host, o) {
     if (!host || document.hidden || saveData || fxBusy > 1) return;
     var layer = host.querySelector(':scope > .fx');
